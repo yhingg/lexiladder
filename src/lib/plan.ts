@@ -131,8 +131,6 @@ export function dayPlan(profile: Profile, date: string): DayPlan | null {
     add({ id: `grammar:${g.id}`, kind: "grammar", level: g.level, minutes: 15, title: g.title, th: "บทเรียนไวยากรณ์ + แบบฝึกหัด", href: `/grammar/${g.id}${q}` });
   const reading = (focus = false) =>
     add({ id: focus ? "reading:focus" : "reading", kind: "reading", level: lv.reading, minutes: 15, focus, title: `Read one ${lv.reading} article`, th: "อ่านบทความระดับคุณ 1 เรื่อง สรุป และเก็บคำศัพท์ใหม่", href: `/practice/reading${q}${focus ? "&t=reading:focus" : ""}` });
-  const listening = (focus = false) =>
-    add({ id: focus ? "listening:focus" : "listening", kind: "listening", level: lv.listening, minutes: 15, focus, title: `Listen to one ${lv.listening} audio`, th: "ฟังคลิป/พอดแคสต์ระดับคุณ 1 ตอน สรุปใจความ", href: `/practice/listening${q}${focus ? "&t=listening:focus" : ""}` });
   const writing = (slot: number, focus = false) => {
     const p = wPrompt(slot);
     add({ id: focus ? "writing:focus" : "writing", kind: "writing", level: lv.writing, minutes: 20, focus, title: p.text, th: p.th, href: `/write${q}&p=${p.id}${focus ? "&t=writing:focus" : ""}` });
@@ -142,11 +140,22 @@ export function dayPlan(profile: Profile, date: string): DayPlan | null {
     add({ id: focus ? "speaking:focus" : "speaking", kind: "speaking", level: lv.speaking, minutes: 10, focus, title: p.text, th: p.th, href: `/speak${q}&p=${p.id}${focus ? "&t=speaking:focus" : ""}` });
   };
 
+  // Listening every day: small graded steps, repeated until passed (see /listen).
+  add({
+    id: "listening",
+    kind: "listening",
+    level: lv.listening,
+    minutes: 15,
+    title: "Listening Ladder",
+    th: "ฝึกฟังทีละขั้น 15–20 นาที ฟังซ้ำจนผ่านแล้วค่อยขึ้นขั้นถัดไป",
+    href: `/listen${q}`,
+  });
+
   switch (dayOfWeek) {
-    case 1: grammar(g1); listening(); break;
+    case 1: grammar(g1); break;
     case 2: reading(); speaking(0); break;
     case 3: grammar(g2); writing(0); break;
-    case 4: listening(); speaking(1); break;
+    case 4: speaking(1); break;
     case 5: reading(); writing(1); break;
     case 6:
       if (week === 4) {
@@ -165,7 +174,6 @@ export function dayPlan(profile: Profile, date: string): DayPlan | null {
     const weak = weakestSkill(profile);
     const has = (k: TaskKind) => tasks.some((t) => t.kind === k);
     if (weak === "reading" && !has("reading")) reading(true);
-    if (weak === "listening" && !has("listening")) listening(true);
     if (weak === "writing" && !has("writing")) writing(2, true);
     if (weak === "speaking" && !has("speaking")) speaking(2, true);
     if (weak === "use" && !has("review")) {

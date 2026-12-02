@@ -90,6 +90,21 @@ export interface CheckpointEntry {
   total: number;
 }
 
+export interface LadderAttempt {
+  stage: number;
+  pct: number;
+  passed: boolean;
+  date: string;
+  at: string;
+}
+
+export interface LadderProgress {
+  current: number; // highest unlocked step (LADDER_MAX + 1 = finished)
+  best: Record<string, number>; // step → best score 0–1
+  attempts: LadderAttempt[]; // most recent last, capped
+  missed: Record<string, string[]>; // step → item keys to practise first next time
+}
+
 export interface PracticeLog {
   date: string;
   kind: "reading" | "listening";

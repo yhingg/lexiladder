@@ -110,7 +110,10 @@ export default async function TodayPage() {
             ตอนนี้คุณอยู่ระดับ <b>{level}</b> ({LEVEL_INFO[level].th}): {LEVEL_INFO[level].can}
           </p>
           <p className="text-sm">
-            ทักษะที่อ่อนที่สุดคือ <b>{SKILL_INFO[weak].th}</b> ระบบเพิ่มแบบฝึกพิเศษให้ในวันที่ 2 และ 4 ของทุกสัปดาห์
+            ทักษะที่อ่อนที่สุดคือ <b>{SKILL_INFO[weak].th}</b>{" "}
+            {weak === "listening"
+              ? "ฝึก Listening Ladder ทุกวัน แล้วการฟังจะค่อย ๆ ขยับขึ้นทีละขั้น"
+              : "ระบบเพิ่มแบบฝึกพิเศษให้ในวันที่ 2 และ 4 ของทุกสัปดาห์"}
           </p>
           <p className="text-sm text-muted">
             สอบวัดระดับครั้งถัดไป: {formatThaiDate(addDays(profile.planStart, 26))}

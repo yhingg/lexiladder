@@ -1,10 +1,12 @@
 import "server-only";
 import { getStore } from "./db";
 import { addDays, today } from "./date";
+import { startStage } from "./ladder";
 import type {
   CheckpointEntry,
   CustomWord,
   DayLog,
+  LadderProgress,
   Mistake,
   PracticeLog,
   Profile,
@@ -132,4 +134,15 @@ export async function savePractice(p: PracticeLog) {
 export async function listPractice(): Promise<PracticeLog[]> {
   const rows = await (await getStore()).list<PracticeLog>("practice:");
   return rows.map((r) => r.value).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// ── Listening Ladder ──
+export async function getLadder(): Promise<LadderProgress> {
+  const saved = await (await getStore()).get<LadderProgress>("ladder:listening");
+  if (saved) return saved;
+  const profile = await getProfile();
+  return { current: startStage(profile?.skills.listening), best: {}, attempts: [], missed: {} };
+}
+export async function saveLadder(p: LadderProgress) {
+  await (await getStore()).set("ladder:listening", { ...p, attempts: p.attempts.slice(-200) });
 }

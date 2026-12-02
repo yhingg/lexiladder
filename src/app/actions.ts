@@ -18,17 +18,20 @@ import { DONT_KNOW } from "@/lib/quiz";
 import {
   addCustomWords,
   addMistakes,
+  getLadder,
   getProfile,
   gradeCard,
   markDone,
   removeMistakes,
   saveCheckpoint,
+  saveLadder,
   savePractice,
   saveProfile,
   saveTest,
   saveWork,
 } from "@/lib/store";
 import { cyclePosition, skillLevels } from "@/lib/plan";
+import { gradeAttempt, LADDER_MAX, type LadderResult } from "@/lib/ladder";
 import { findPrompt } from "@/content/prompts";
 import { PLACEMENT_SPEAKING_PROMPT, PLACEMENT_WRITING_PROMPT } from "@/content/placement";
 import type { Feedback, SkillResult, TestResult } from "@/lib/types";
@@ -306,6 +309,37 @@ export async function submitPractice(opts: {
   await addCustomWords(opts.words.filter((w) => w.word.trim()));
   await markDone(date, opts.taskId || opts.kind, opts.understanding);
   revalidatePath("/", "layout");
+}
+
+// ───────────────────────── Listening Ladder ─────────────────────────
+
+export async function submitLadder(opts: {
+  stage: number;
+  date: string;
+  choices: Record<string, string>;
+  dictation: Record<string, string>;
+}): Promise<{ result?: LadderResult; current?: number; error?: string }> {
+  const progress = await getLadder();
+  const n = Math.floor(opts.stage);
+  if (!(n >= 1 && n <= LADDER_MAX)) return { error: "Unknown step" };
+  if (n > progress.current) return { error: "ขั้นนี้ยังไม่ปลดล็อก" };
+
+  const result = gradeAttempt(n, opts.choices, opts.dictation);
+  if (!result) return { error: "Unknown step" };
+
+  const date = safeDate(opts.date);
+  const key = String(n);
+  progress.best[key] = Math.max(progress.best[key] ?? 0, result.pct);
+  progress.attempts.push({ stage: n, pct: result.pct, passed: result.passed, date, at: new Date().toISOString() });
+  // Items missed this time are practised first next time; a pass clears the list.
+  progress.missed[key] = result.passed ? [] : result.missed;
+  if (result.passed && n === progress.current) progress.current = Math.min(LADDER_MAX + 1, n + 1);
+  await saveLadder(progress);
+
+  // Any full attempt counts as today's listening practice — repetition is the point.
+  await markDone(date, "listening", Math.round(result.pct * 100));
+  revalidatePath("/", "layout");
+  return { result, current: progress.current };
 }
 
 export async function restartCycleToday() {

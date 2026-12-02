@@ -4,6 +4,7 @@ import { LOCAL_MODE } from "@/lib/db";
 const LINKS = [
   { href: "/", label: "วันนี้" },
   { href: "/plan", label: "แผน" },
+  { href: "/listen", label: "ฝึกฟัง" },
   { href: "/vocab", label: "คำศัพท์" },
   { href: "/progress", label: "ผลลัพธ์" },
 ];
