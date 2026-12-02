@@ -1,9 +1,10 @@
 // Pure roadmap rules. No server-only imports: client components use these too.
-import { findUnit, UNITS, unitsFor, type Unit } from "@/content/roadmap";
+import { findGateForm, findUnit, gateFormsFor, STAGES, UNITS, unitsFor, type GateForm, type Unit } from "@/content/roadmap";
 import type { Skill } from "./cefr";
+import { addDays } from "./date";
 import { compareDictation } from "./ladder";
 import { shuffle } from "./quiz";
-import type { RoadmapProgress, UnitProgress, UnitStep } from "./types";
+import type { GateAttempt, GateSection, RemedialPlan, RoadmapProgress, UnitProgress, UnitStep } from "./types";
 
 /** Score needed on the frame drill and the unit quiz. */
 export const STEP_PASS = 0.8;
@@ -133,4 +134,157 @@ export function gradeUnitQuiz(unit: Unit, answers: Record<string, string>): { pc
   });
   const total = unit.quiz.length;
   return { pct: total ? (total - wrong.length) / total : 0, wrong };
+}
+
+// ───────────── Gate test ─────────────
+
+export const GATE_PASS = 0.75;
+export const GATE_FLOOR = 0.6;
+export const REMEDIAL_DAYS = 14;
+/** `rm.stage` after the last stage is passed. */
+export const ROADMAP_DONE = 7;
+
+export type GateBlock = "units" | "remedial" | "pending" | "no-content";
+
+export function canTakeGate(rm: RoadmapProgress, date: string): { ok: true } | { ok: false; reason: GateBlock } {
+  const units = unitsFor(rm.stage);
+  if (!units.length || !gateFormsFor(rm.stage).length) return { ok: false, reason: "no-content" };
+  const last = rm.gates.filter((g) => g.stage === rm.stage).at(-1);
+  if (last?.status === "pending-ai") return { ok: false, reason: "pending" };
+  if (units.some((u) => !isPassed(rm, u.id))) return { ok: false, reason: "units" };
+  if (rm.remedial && !remedialReady(rm, date)) return { ok: false, reason: "remedial" };
+  return { ok: true };
+}
+
+/** The form of the current stage used least often; ties go to array order. */
+export function pickGateForm(rm: RoadmapProgress): GateForm | null {
+  const forms = gateFormsFor(rm.stage);
+  const uses = (id: string) => rm.gates.filter((g) => g.formId === id).length;
+  return forms.reduce<GateForm | null>((best, f) => (!best || uses(f.id) < uses(best.id) ? f : best), null);
+}
+
+export function gateKey(formId: string, part: "listening" | "reading" | "use" | "dict", i: number): string {
+  return `gt:${formId}:${part}#${i}`;
+}
+
+export function gradeGateObjective(
+  form: GateForm,
+  answers: Record<string, string>,
+): { listening: number; reading: number; use: number; missed: string[] } {
+  const missed: string[] = [];
+  const choice = (part: "listening" | "reading" | "use", list: { options: string[] }[]) => {
+    let correct = 0;
+    list.forEach((q, i) => {
+      const key = gateKey(form.id, part, i);
+      if (answers[key] === q.options[0]) correct++;
+      else missed.push(key);
+    });
+    return correct;
+  };
+  const lq = choice("listening", form.listening.questions);
+  let dict = 0;
+  form.listening.dictation.forEach((d, i) => {
+    const key = gateKey(form.id, "dict", i);
+    const s = compareDictation(d.audio, answers[key] ?? "").score;
+    dict += s;
+    if (s < STEP_PASS) missed.push(key);
+  });
+  const rq = choice("reading", form.reading.questions);
+  const uq = choice("use", form.use);
+  const ratio = (a: number, n: number) => (n ? a / n : 0);
+  return {
+    listening: ratio(lq + dict, form.listening.questions.length + form.listening.dictation.length),
+    reading: ratio(rq, form.reading.questions.length),
+    use: ratio(uq, form.use.length),
+    missed,
+  };
+}
+
+/** Converts an AI ladder score (0–6) into a section percentage against the stage's target. */
+export function aiSectionPct(score: number, stage: number): number {
+  const target = STAGES.find((s) => s.n === stage)?.targetScore ?? 2;
+  return Math.min(1, Math.max(0, score / target));
+}
+
+const GATE_SECTIONS: GateSection[] = ["listening", "reading", "use", "writing", "speaking"];
+
+export function gateResult(sections: Record<GateSection, number | null>): { overall: number | null; passed: boolean } {
+  const values = GATE_SECTIONS.map((s) => sections[s]);
+  if (values.some((v) => v === null)) return { overall: null, passed: false };
+  const nums = values as number[];
+  const overall = Math.round((nums.reduce((a, b) => a + b, 0) / nums.length) * 10_000) / 10_000;
+  return { overall, passed: overall >= GATE_PASS && nums.every((v) => v >= GATE_FLOOR) };
+}
+
+const STEPS_FOR: Record<"listening" | "reading" | "use" | "dict", UnitStep[]> = {
+  listening: ["listen", "shadow"],
+  dict: ["listen", "shadow"],
+  use: ["frames", "quiz"],
+  reading: ["quiz"],
+};
+const MAX_REMEDIAL_TASKS = 20;
+
+function unitOfKey(form: GateForm, key: string): { unit: string; part: keyof typeof STEPS_FOR } | null {
+  const m = /^gt:[^:]+:(listening|reading|use|dict)#(\d+)$/.exec(key);
+  if (!m) return null;
+  const part = m[1] as keyof typeof STEPS_FOR;
+  const i = Number(m[2]);
+  const unit =
+    part === "listening"
+      ? form.listening.questions[i]?.unit
+      : part === "dict"
+        ? form.listening.dictation[i]?.unit
+        : part === "reading"
+          ? form.reading.questions[i]?.unit
+          : form.use[i]?.unit;
+  return unit ? { unit, part } : null;
+}
+
+export function buildRemedial(form: GateForm, attempt: GateAttempt, date: string): RemedialPlan {
+  const skills = GATE_SECTIONS.filter((s) => (attempt.sections[s] ?? 0) < GATE_PASS);
+  const productiveWeak = skills.includes("writing") || skills.includes("speaking");
+
+  const count = new Map<string, number>();
+  const steps = new Map<string, Set<UnitStep>>();
+  for (const key of attempt.missed) {
+    const hit = unitOfKey(form, key);
+    if (!hit) continue;
+    count.set(hit.unit, (count.get(hit.unit) ?? 0) + 1);
+    const set = steps.get(hit.unit) ?? new Set<UnitStep>();
+    STEPS_FOR[hit.part].forEach((s) => set.add(s));
+    steps.set(hit.unit, set);
+  }
+
+  let units = [...count.keys()].sort((a, b) => count.get(b)! - count.get(a)!);
+  if (productiveWeak) units.forEach((u) => steps.get(u)!.add("use"));
+  if (!units.length) {
+    units = unitsFor(attempt.stage).map((u) => u.id);
+    units.forEach((u) => steps.set(u, new Set(["use"])));
+  }
+  const tasks = units
+    .flatMap((u) => UNIT_STEPS.filter((s) => steps.get(u)!.has(s)).map((s) => `${u}:${s}`))
+    .slice(0, MAX_REMEDIAL_TASKS);
+
+  return { stage: attempt.stage, from: date, until: addDays(date, REMEDIAL_DAYS), skills, units, tasks, done: [] };
+}
+
+/** Stores an attempt (replacing one with the same id) and applies its outcome. */
+export function applyGate(rm: RoadmapProgress, attempt: GateAttempt): RoadmapProgress {
+  const i = rm.gates.findIndex((g) => g.id === attempt.id);
+  const gates = i >= 0 ? rm.gates.map((g, k) => (k === i ? attempt : g)) : [...rm.gates, attempt];
+  const next: RoadmapProgress = { ...rm, gates };
+  if (attempt.status === "passed") {
+    next.stage = Math.min(ROADMAP_DONE, Math.max(rm.stage, attempt.stage + 1));
+    delete next.remedial;
+  } else if (attempt.status === "failed") {
+    const form = findGateForm(attempt.formId);
+    if (form) next.remedial = buildRemedial(form, attempt, attempt.date);
+  }
+  return next;
+}
+
+export function remedialReady(rm: RoadmapProgress, date: string): boolean {
+  const r = rm.remedial;
+  if (!r) return true;
+  return date >= r.until && r.tasks.every((t) => r.done.includes(t));
 }
