@@ -1,0 +1,168 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u09",
+  stage: 1,
+  n: 9,
+  title: "What happened?",
+  th: "เกิดอะไรขึ้นบ้าง",
+  canDo: "ฉันเล่าสิ่งที่เกิดขึ้นที่ไซต์งานเมื่อวานได้ เช่น ของมาส่ง งานเสร็จ หรือมีอะไรล่าช้า",
+  frames: [
+    {
+      en: "The truck arrived at ___.",
+      th: "รถบรรทุกมาถึง ___",
+      examples: [
+        ["The truck arrived at nine o'clock.", "รถบรรทุกมาถึงตอนเก้าโมง"],
+        ["The truck arrived at the loading dock.", "รถบรรทุกมาถึงจุดขนถ่ายสินค้า"],
+        ["The truck arrived at two thirty.", "รถบรรทุกมาถึงตอนบ่ายสองครึ่ง"],
+      ],
+    },
+    {
+      en: "We finished ___ yesterday.",
+      th: "เราทำ ___ เสร็จเมื่อวาน",
+      examples: [
+        ["We finished the cabling yesterday.", "เราเดินสายเสร็จเมื่อวาน"],
+        ["We finished the test yesterday.", "เราทดสอบเสร็จเมื่อวาน"],
+        ["We finished the report yesterday.", "เราทำรายงานเสร็จเมื่อวาน"],
+      ],
+    },
+    {
+      en: "The vendor delivered ___.",
+      th: "vendor ส่ง ___ มาแล้ว",
+      examples: [
+        ["The vendor delivered the chillers.", "vendor ส่งเครื่องทำน้ำเย็นมาแล้ว"],
+        ["The vendor delivered forty racks.", "vendor ส่งแร็กมาสี่สิบตู้"],
+        ["The vendor delivered the wrong cables.", "vendor ส่งสายเคเบิลมาผิด"],
+      ],
+    },
+    {
+      en: "I checked ___ this morning.",
+      th: "ฉันตรวจ ___ เมื่อเช้านี้",
+      examples: [
+        ["I checked the generator this morning.", "ฉันตรวจเครื่องปั่นไฟเมื่อเช้านี้"],
+        ["I checked the schedule this morning.", "ฉันเช็กตารางงานเมื่อเช้านี้"],
+        ["I checked the delivery note this morning.", "ฉันตรวจใบส่งของเมื่อเช้านี้"],
+      ],
+    },
+    {
+      en: "The meeting was ___.",
+      th: "การประชุม ___",
+      examples: [
+        ["The meeting was on Monday.", "การประชุมจัดเมื่อวันจันทร์"],
+        ["The meeting was very long.", "การประชุมนานมาก"],
+        ["The meeting was at ten.", "การประชุมเริ่มสิบโมง"],
+      ],
+    },
+    {
+      en: "They were late because of ___.",
+      th: "พวกเขามาสายเพราะ ___",
+      examples: [
+        ["They were late because of the traffic.", "พวกเขามาสายเพราะรถติด"],
+        ["They were late because of the rain.", "พวกเขามาสายเพราะฝนตก"],
+        ["They were late because of a problem with the truck.", "พวกเขามาสายเพราะรถบรรทุกมีปัญหา"],
+      ],
+    },
+    {
+      en: "Was the delivery ___?",
+      th: "ของมาส่ง ___ ไหม",
+      examples: [
+        ["Was the delivery on time?", "ของมาส่งตรงเวลาไหม"],
+        ["Was the delivery late?", "ของมาส่งช้าไหม"],
+        ["Was the delivery complete?", "ของมาส่งครบไหม"],
+      ],
+    },
+    {
+      en: "We started ___ last week.",
+      th: "เราเริ่ม ___ เมื่อสัปดาห์ที่แล้ว",
+      examples: [
+        ["We started the installation last week.", "เราเริ่มติดตั้งเมื่อสัปดาห์ที่แล้ว"],
+        ["We started the test last week.", "เราเริ่มทดสอบเมื่อสัปดาห์ที่แล้ว"],
+        ["We started the new project last week.", "เราเริ่มโครงการใหม่เมื่อสัปดาห์ที่แล้ว"],
+      ],
+    },
+    {
+      en: "Yesterday, I ___.",
+      th: "เมื่อวานฉัน ___",
+      examples: [
+        ["Yesterday, I called the vendor.", "เมื่อวานฉันโทรหา vendor"],
+        ["Yesterday, I visited the site.", "เมื่อวานฉันไปที่ไซต์งาน"],
+        ["Yesterday, I worked late.", "เมื่อวานฉันทำงานดึก"],
+      ],
+    },
+    {
+      en: "The ___ was not ready.",
+      th: "___ ยังไม่พร้อม",
+      examples: [
+        ["The server room was not ready.", "ห้องเซิร์ฟเวอร์ยังไม่พร้อม"],
+        ["The report was not ready.", "รายงานยังไม่เสร็จ"],
+        ["The power supply was not ready.", "ระบบจ่ายไฟยังไม่พร้อม"],
+      ],
+    },
+  ],
+  words: [
+    { word: "arrive", pos: "v", th: "มาถึง", example: "The truck arrived at nine." },
+    { word: "deliver", pos: "v", th: "ส่งของ", example: "The vendor delivered the racks." },
+    { word: "finish", pos: "v", th: "ทำเสร็จ", example: "We finished the test yesterday." },
+    { word: "start", pos: "v", th: "เริ่ม", example: "We started the installation last week." },
+    { word: "install", pos: "v", th: "ติดตั้ง", example: "They installed the cables." },
+    { word: "happen", pos: "v", th: "เกิดขึ้น", example: "What happened yesterday?" },
+    { word: "yesterday", pos: "adv", th: "เมื่อวาน", example: "I visited the site yesterday." },
+    { word: "last week", pos: "phr", th: "สัปดาห์ที่แล้ว", example: "We started last week." },
+    { word: "this morning", pos: "phr", th: "เมื่อเช้านี้", example: "I checked it this morning." },
+    { word: "on time", pos: "phr", th: "ตรงเวลา", example: "Was the delivery on time?" },
+    { word: "late", pos: "adj", th: "สาย, ช้า", example: "The truck was late." },
+    { word: "delay", pos: "n", th: "ความล่าช้า", example: "There was a delay with the chillers." },
+    { word: "problem", pos: "n", th: "ปัญหา", example: "There was a problem with the truck." },
+    { word: "ready", pos: "adj", th: "พร้อม", example: "The room was not ready." },
+    { word: "complete", pos: "adj", th: "ครบ, เสร็จสมบูรณ์", example: "Was the delivery complete?" },
+    { word: "traffic", pos: "n", th: "การจราจร, รถติด", example: "They were late because of the traffic." },
+    { word: "rain", pos: "n", th: "ฝน", example: "The rain stopped the work." },
+    { word: "wrong", pos: "adj", th: "ผิด", example: "They delivered the wrong cables." },
+    { word: "truck", pos: "n", th: "รถบรรทุก", example: "The truck is at the loading dock." },
+    { word: "chiller", pos: "n", th: "เครื่องทำน้ำเย็น", example: "The vendor delivered two chillers." },
+  ],
+  grammar: {
+    title: "Past simple (regular verbs) + was / were",
+    th: "เล่าเรื่องที่จบแล้ว: กริยาปกติเติม -ed (start → started, deliver → delivered, arrive → arrived) ใช้รูปเดียวกันทุกประธาน (I / He / They finished) · was ใช้กับ I / He / She / It และ were ใช้กับ You / We / They · ปฏิเสธ: wasn't / weren't และ didn't + กริยารูปปกติ (We didn't finish.) · คำถาม: Was it…? / Were they…? / Did you…?",
+    examples: ["The vendor delivered the racks yesterday.", "The truck was late.", "They were late because of the traffic.", "Did you check the chillers? — Yes, I checked them this morning."],
+  },
+  dialogues: [
+    {
+      title: "Yesterday on site",
+      th: "เมื่อวานที่ไซต์งาน",
+      lines: [
+        { who: "A", en: "Good morning, Ploy. What happened yesterday?", th: "อรุณสวัสดิ์ครับพลอย เมื่อวานเกิดอะไรขึ้นบ้าง" },
+        { who: "B", en: "The vendor delivered the chillers.", th: "vendor ส่งเครื่องทำน้ำเย็นมาแล้วค่ะ" },
+        { who: "A", en: "Great. Was the delivery on time?", th: "ดีเลยครับ มาส่งตรงเวลาไหม" },
+        { who: "B", en: "No, it wasn't. The truck arrived at two, not at ten.", th: "ไม่ค่ะ รถมาถึงบ่ายสอง ไม่ใช่สิบโมง" },
+        { who: "A", en: "Why were they late?", th: "ทำไมมาสายครับ" },
+        { who: "B", en: "They were late because of the traffic.", th: "มาสายเพราะรถติดค่ะ" },
+        { who: "A", en: "OK. Did you check the chillers?", th: "โอเคครับ ตรวจเครื่องทำน้ำเย็นแล้วหรือยัง" },
+        { who: "B", en: "Yes, I checked them this morning. They are fine.", th: "ตรวจแล้วค่ะเมื่อเช้านี้ เรียบร้อยดี" },
+        { who: "A", en: "And the cabling team?", th: "แล้วทีมเดินสายล่ะครับ" },
+        { who: "B", en: "They finished the second floor yesterday.", th: "เมื่อวานทำชั้นสองเสร็จแล้วค่ะ" },
+        { who: "A", en: "Good job. Please send me a short report.", th: "เยี่ยมเลยครับ ส่งรายงานสั้น ๆ ให้ผมด้วยนะครับ" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "The truck arrived at two o'clock.", q: "รถบรรทุกมาถึงกี่โมง", options: ["14:00", "10:00", "12:00", "15:00"] },
+    { kind: "choice", audio: "The vendor delivered forty racks.", q: "vendor ส่งอะไรมา", options: ["แร็ก 40 ตู้", "แร็ก 14 ตู้", "สายเคเบิล 40 ม้วน", "เครื่องทำน้ำเย็น 4 เครื่อง"] },
+    { kind: "choice", audio: "We finished the cabling yesterday.", q: "งานเดินสายเสร็จเมื่อไหร่", options: ["เมื่อวาน", "วันนี้", "สัปดาห์ที่แล้ว", "พรุ่งนี้"] },
+    { kind: "choice", audio: "They were late because of the rain.", q: "ทำไมพวกเขามาสาย", options: ["ฝนตก", "รถติด", "ถนนปิด", "รถเสีย"] },
+    { kind: "choice", audio: "The meeting was very long.", q: "การประชุมเป็นอย่างไร", options: ["นานมาก", "สั้นมาก", "ถูกยกเลิก", "ถูกเลื่อนออกไป"] },
+    { kind: "choice", audio: "Was the delivery on time?", q: "ผู้พูดถามอะไร", options: ["ของมาส่งตรงเวลาไหม", "ของมาส่งครบไหม", "ของจะมาส่งเมื่อไหร่", "ใครเป็นคนส่งของ"] },
+    { kind: "choice", q: "The trucks ___ late yesterday.", options: ["were", "was", "are", "is"] },
+    { kind: "choice", q: "We ___ the test last week.", options: ["started", "start", "starts", "starting"] },
+    { kind: "choice", q: "The report ___ not ready this morning.", options: ["was", "were", "is", "be"] },
+    { kind: "choice", q: "Yesterday, I ___ the vendor.", options: ["called", "call", "calls", "am call"] },
+    { kind: "dictation", audio: "The truck arrived at nine o'clock." },
+    { kind: "dictation", audio: "We finished the test yesterday." },
+  ],
+  task: {
+    kind: "writing",
+    text: "Write a short update to your manager about yesterday on site: what was delivered or finished, and one problem.",
+    th: "เขียนอัปเดตสั้น ๆ ถึงหัวหน้าเรื่องเมื่อวานที่ไซต์งาน มีอะไรมาส่งหรือเสร็จแล้ว และมีปัญหาอะไร 1 อย่าง",
+    checklist: ["เล่าสิ่งที่เกิดขึ้นเมื่อวาน (delivered / finished / started)", "ใช้ was หรือ were อย่างน้อย 1 ครั้ง", "บอกปัญหา 1 อย่าง", "ปิดท้ายสุภาพ"],
+  },
+};

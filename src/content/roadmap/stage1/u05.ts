@@ -1,0 +1,167 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u05",
+  stage: 1,
+  n: 5,
+  title: "My workplace",
+  th: "สถานที่ทำงานของฉัน",
+  canDo: "ฉันอธิบายได้ว่าห้องและจุดต่าง ๆ ในไซต์งานอยู่ตรงไหน",
+  frames: [
+    {
+      en: "There is a ___ on the first floor.",
+      th: "มี ___ อยู่ที่ชั้นหนึ่ง",
+      examples: [
+        ["There is a meeting room on the first floor.", "มีห้องประชุมอยู่ที่ชั้นหนึ่ง"],
+        ["There is a server room on the first floor.", "มีห้องเซิร์ฟเวอร์อยู่ที่ชั้นหนึ่ง"],
+        ["There is a small office on the first floor.", "มีสำนักงานเล็ก ๆ อยู่ที่ชั้นหนึ่ง"],
+      ],
+    },
+    {
+      en: "There are ___ in the server room.",
+      th: "ในห้องเซิร์ฟเวอร์มี ___",
+      examples: [
+        ["There are forty racks in the server room.", "ในห้องเซิร์ฟเวอร์มีแร็กสี่สิบตู้"],
+        ["There are two cooling units in the server room.", "ในห้องเซิร์ฟเวอร์มีเครื่องทำความเย็นสองเครื่อง"],
+        ["There are many cables in the server room.", "ในห้องเซิร์ฟเวอร์มีสายเคเบิลเยอะมาก"],
+      ],
+    },
+    {
+      en: "The ___ is next to the gate.",
+      th: "___ อยู่ข้างประตูทางเข้า",
+      examples: [
+        ["The security office is next to the gate.", "ห้องรักษาความปลอดภัยอยู่ข้างประตูทางเข้า"],
+        ["The parking area is next to the gate.", "ที่จอดรถอยู่ข้างประตูทางเข้า"],
+        ["The loading dock is next to the gate.", "จุดขนถ่ายสินค้าอยู่ข้างประตูทางเข้า"],
+      ],
+    },
+    {
+      en: "The generator room is ___ the building.",
+      th: "ห้องเครื่องปั่นไฟอยู่ ___ อาคาร",
+      examples: [
+        ["The generator room is behind the building.", "ห้องเครื่องปั่นไฟอยู่ด้านหลังอาคาร"],
+        ["The generator room is next to the building.", "ห้องเครื่องปั่นไฟอยู่ข้างอาคาร"],
+        ["The generator room is in front of the building.", "ห้องเครื่องปั่นไฟอยู่ด้านหน้าอาคาร"],
+      ],
+    },
+    {
+      en: "Where is the ___?",
+      th: "___ อยู่ที่ไหน",
+      examples: [
+        ["Where is the server room?", "ห้องเซิร์ฟเวอร์อยู่ที่ไหน"],
+        ["Where is the loading dock?", "จุดขนถ่ายสินค้าอยู่ที่ไหน"],
+        ["Where is the toilet?", "ห้องน้ำอยู่ที่ไหน"],
+      ],
+    },
+    {
+      en: "It's on the ___ floor.",
+      th: "อยู่ที่ชั้น ___",
+      examples: [
+        ["It's on the second floor.", "อยู่ที่ชั้นสอง"],
+        ["It's on the third floor.", "อยู่ที่ชั้นสาม"],
+        ["It's on the ground floor.", "อยู่ที่ชั้นล่าง"],
+      ],
+    },
+    {
+      en: "Is there a ___ here?",
+      th: "ที่นี่มี ___ ไหม",
+      examples: [
+        ["Is there a meeting room here?", "ที่นี่มีห้องประชุมไหม"],
+        ["Is there a parking area here?", "ที่นี่มีที่จอดรถไหม"],
+        ["Is there a fire exit here?", "ที่นี่มีทางหนีไฟไหม"],
+      ],
+    },
+    {
+      en: "Go ___ and turn left.",
+      th: "ไป ___ แล้วเลี้ยวซ้าย",
+      examples: [
+        ["Go straight and turn left.", "ตรงไปแล้วเลี้ยวซ้าย"],
+        ["Go up the stairs and turn left.", "ขึ้นบันไดแล้วเลี้ยวซ้าย"],
+        ["Go to the end and turn left.", "ไปจนสุดทางแล้วเลี้ยวซ้าย"],
+      ],
+    },
+    {
+      en: "The ___ is between the office and the warehouse.",
+      th: "___ อยู่ระหว่างสำนักงานกับโกดัง",
+      examples: [
+        ["The canteen is between the office and the warehouse.", "โรงอาหารอยู่ระหว่างสำนักงานกับโกดัง"],
+        ["The car park is between the office and the warehouse.", "ที่จอดรถอยู่ระหว่างสำนักงานกับโกดัง"],
+        ["The loading dock is between the office and the warehouse.", "จุดขนถ่ายสินค้าอยู่ระหว่างสำนักงานกับโกดัง"],
+      ],
+    },
+    {
+      en: "Please don't ___ in the server room.",
+      th: "กรุณาอย่า ___ ในห้องเซิร์ฟเวอร์",
+      examples: [
+        ["Please don't eat in the server room.", "กรุณาอย่ากินอาหารในห้องเซิร์ฟเวอร์"],
+        ["Please don't drink in the server room.", "กรุณาอย่าดื่มน้ำในห้องเซิร์ฟเวอร์"],
+        ["Please don't run in the server room.", "กรุณาอย่าวิ่งในห้องเซิร์ฟเวอร์"],
+      ],
+    },
+  ],
+  words: [
+    { word: "server room", pos: "n", th: "ห้องเซิร์ฟเวอร์", example: "The server room is on the second floor." },
+    { word: "loading dock", pos: "n", th: "จุดขนถ่ายสินค้า", example: "The truck is at the loading dock." },
+    { word: "generator", pos: "n", th: "เครื่องปั่นไฟ", example: "The generator is very big." },
+    { word: "building", pos: "n", th: "อาคาร", example: "This is the main building." },
+    { word: "floor", pos: "n", th: "ชั้น", example: "It's on the third floor." },
+    { word: "ground floor", pos: "n", th: "ชั้นล่าง (ชั้นที่ติดพื้น)", example: "The canteen is on the ground floor." },
+    { word: "warehouse", pos: "n", th: "โกดัง, คลังสินค้า", example: "The cables are in the warehouse." },
+    { word: "security office", pos: "n", th: "ห้องรักษาความปลอดภัย", example: "Please sign in at the security office." },
+    { word: "parking area", pos: "n", th: "ที่จอดรถ", example: "The parking area is next to the gate." },
+    { word: "canteen", pos: "n", th: "โรงอาหาร", example: "Let's have lunch in the canteen." },
+    { word: "meeting room", pos: "n", th: "ห้องประชุม", example: "There are two meeting rooms." },
+    { word: "fire exit", pos: "n", th: "ทางหนีไฟ", example: "The fire exit is at the end." },
+    { word: "stairs", pos: "n", th: "บันได", example: "Go up the stairs." },
+    { word: "lift", pos: "n", th: "ลิฟต์", example: "The lift is next to the stairs." },
+    { word: "next to", pos: "prep", th: "ข้าง ๆ", example: "The office is next to the gate." },
+    { word: "behind", pos: "prep", th: "ข้างหลัง", example: "The generator room is behind the building." },
+    { word: "in front of", pos: "prep", th: "ข้างหน้า", example: "The car is in front of the gate." },
+    { word: "between", pos: "prep", th: "ระหว่าง", example: "The canteen is between the office and the warehouse." },
+    { word: "straight", pos: "adv", th: "ตรงไป", example: "Go straight and turn left." },
+    { word: "turn left", pos: "phr", th: "เลี้ยวซ้าย", example: "Turn left at the end." },
+  ],
+  grammar: {
+    title: "There is / There are + prepositions of place",
+    th: "There is + สิ่งเดียว (There is a gate.) · There are + หลายสิ่ง (There are two gates.) · คำถาม: Is there…? / Are there…? ตอบ Yes, there is. / No, there isn't. · คำบอกตำแหน่ง: next to (ข้าง ๆ) behind (ข้างหลัง) in front of (ข้างหน้า) between A and B (ระหว่าง A กับ B) on the second floor (ที่ชั้นสอง)",
+    examples: ["There is a lift next to the stairs.", "There are forty racks in the room.", "Is there a fire exit here? — Yes, there is.", "The canteen is between the office and the warehouse."],
+  },
+  dialogues: [
+    {
+      title: "A site tour",
+      th: "พาเดินดูไซต์งาน",
+      lines: [
+        { who: "A", en: "Welcome to the site, Raj. This is the main building.", th: "ยินดีต้อนรับสู่ไซต์งานครับคุณราช นี่คืออาคารหลัก" },
+        { who: "B", en: "Thank you. Where is the server room?", th: "ขอบคุณครับ ห้องเซิร์ฟเวอร์อยู่ที่ไหน" },
+        { who: "A", en: "It's on the second floor.", th: "อยู่ที่ชั้นสองครับ" },
+        { who: "B", en: "Is there a lift?", th: "มีลิฟต์ไหมครับ" },
+        { who: "A", en: "Yes, there is. It's next to the stairs.", th: "มีครับ อยู่ข้างบันได" },
+        { who: "B", en: "And where is the generator room?", th: "แล้วห้องเครื่องปั่นไฟอยู่ที่ไหนครับ" },
+        { who: "A", en: "It's behind the building, near the loading dock.", th: "อยู่ด้านหลังอาคาร ใกล้จุดขนถ่ายสินค้า" },
+        { who: "B", en: "Are there any meeting rooms here?", th: "ที่นี่มีห้องประชุมไหมครับ" },
+        { who: "A", en: "There are two meeting rooms on the first floor.", th: "มีห้องประชุมสองห้องที่ชั้นหนึ่งครับ" },
+        { who: "B", en: "Great. Thank you for the tour.", th: "ดีเลยครับ ขอบคุณที่พาเดินดู" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "The server room is on the second floor.", q: "ห้องเซิร์ฟเวอร์อยู่ชั้นไหน", options: ["ชั้น 2", "ชั้น 1", "ชั้น 3", "ชั้นล่าง"] },
+    { kind: "choice", audio: "The generator room is behind the building.", q: "ห้องเครื่องปั่นไฟอยู่ตรงไหน", options: ["ด้านหลังอาคาร", "ด้านหน้าอาคาร", "ข้างประตูทางเข้า", "ชั้นสองของอาคาร"] },
+    { kind: "choice", audio: "There are forty racks in the server room.", q: "ในห้องมีแร็กกี่ตู้", options: ["40", "14", "400", "4"] },
+    { kind: "choice", audio: "The security office is next to the gate.", q: "ห้องรักษาความปลอดภัยอยู่ที่ไหน", options: ["ข้างประตูทางเข้า", "หลังอาคาร", "ชั้น 2", "ข้างโรงอาหาร"] },
+    { kind: "choice", audio: "Go straight and turn left.", q: "ต้องไปทางไหน", options: ["ตรงไปแล้วเลี้ยวซ้าย", "ตรงไปแล้วเลี้ยวขวา", "เลี้ยวซ้ายแล้วตรงไป", "ขึ้นบันไดแล้วเลี้ยวซ้าย"] },
+    { kind: "choice", audio: "Please don't eat in the server room.", q: "ห้ามทำอะไรในห้องเซิร์ฟเวอร์", options: ["กินอาหาร", "ใช้ลิฟต์", "วิ่ง", "ใช้โทรศัพท์"] },
+    { kind: "choice", q: "There ___ two meeting rooms.", options: ["are", "is", "be", "am"] },
+    { kind: "choice", q: "There ___ a canteen on the ground floor.", options: ["is", "are", "be", "have"] },
+    { kind: "choice", q: "The canteen is ___ the office and the warehouse.", options: ["between", "next", "behind of", "on"] },
+    { kind: "choice", q: "___ is the loading dock?", options: ["Where", "What", "Who", "When"] },
+    { kind: "dictation", audio: "The server room is on the second floor." },
+    { kind: "dictation", audio: "There is a meeting room next to the office." },
+  ],
+  task: {
+    kind: "writing",
+    text: "Write a short message to a visitor. Explain where the meeting room is and where to park.",
+    th: "เขียนข้อความสั้นถึงผู้มาเยี่ยม อธิบายว่าห้องประชุมอยู่ที่ไหน และจอดรถที่ไหน",
+    checklist: ["ใช้ There is / There are", "บอกชั้น (on the … floor)", "ใช้คำบอกตำแหน่ง เช่น next to / behind", "บอกว่าจอดรถที่ไหน"],
+  },
+};

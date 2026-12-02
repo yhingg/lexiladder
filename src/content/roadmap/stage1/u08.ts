@@ -1,0 +1,168 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u08",
+  stage: 1,
+  n: 8,
+  title: "Simple requests",
+  th: "ขอให้คนอื่นช่วยทำ",
+  canDo: "ฉันขอให้คนอื่นส่ง ตรวจ เซ็น หรือโทรกลับได้อย่างสุภาพ และตอบรับคำขอได้",
+  frames: [
+    {
+      en: "Can you send me ___?",
+      th: "ช่วยส่ง ___ ให้ฉันได้ไหม",
+      examples: [
+        ["Can you send me the drawings?", "ช่วยส่งแบบงานให้ฉันได้ไหม"],
+        ["Can you send me the report today?", "วันนี้ช่วยส่งรายงานให้ฉันได้ไหม"],
+        ["Can you send me the schedule?", "ช่วยส่งตารางงานให้ฉันได้ไหม"],
+      ],
+    },
+    {
+      en: "Please check ___.",
+      th: "กรุณาตรวจ ___",
+      examples: [
+        ["Please check the cables.", "กรุณาตรวจสายเคเบิล"],
+        ["Please check the delivery note.", "กรุณาตรวจใบส่งของ"],
+        ["Please check the new schedule.", "กรุณาตรวจตารางงานใหม่"],
+      ],
+    },
+    {
+      en: "Please sign ___.",
+      th: "กรุณาเซ็น ___",
+      examples: [
+        ["Please sign here.", "กรุณาเซ็นตรงนี้"],
+        ["Please sign the delivery note.", "กรุณาเซ็นใบส่งของ"],
+        ["Please sign the visitor form.", "กรุณาเซ็นแบบฟอร์มผู้มาติดต่อ"],
+      ],
+    },
+    {
+      en: "Can you call me back ___?",
+      th: "ช่วยโทรกลับ ___ ได้ไหม",
+      examples: [
+        ["Can you call me back after lunch?", "ช่วยโทรกลับหลังพักเที่ยงได้ไหม"],
+        ["Can you call me back at three?", "ช่วยโทรกลับตอนบ่ายสามได้ไหม"],
+        ["Can you call me back tomorrow?", "พรุ่งนี้ช่วยโทรกลับได้ไหม"],
+      ],
+    },
+    {
+      en: "Don't forget to ___.",
+      th: "อย่าลืม ___",
+      examples: [
+        ["Don't forget to wear a helmet.", "อย่าลืมใส่หมวกนิรภัย"],
+        ["Don't forget to sign in.", "อย่าลืมเซ็นชื่อเข้า"],
+        ["Don't forget to send the report.", "อย่าลืมส่งรายงาน"],
+      ],
+    },
+    {
+      en: "Please ___ before five o'clock.",
+      th: "กรุณา ___ ก่อนห้าโมงเย็น",
+      examples: [
+        ["Please send the report before five o'clock.", "กรุณาส่งรายงานก่อนห้าโมงเย็น"],
+        ["Please check the list before five o'clock.", "กรุณาตรวจรายการก่อนห้าโมงเย็น"],
+        ["Please call the vendor before five o'clock.", "กรุณาโทรหา vendor ก่อนห้าโมงเย็น"],
+      ],
+    },
+    {
+      en: "Can you help me with ___?",
+      th: "ช่วยฉันเรื่อง ___ ได้ไหม",
+      examples: [
+        ["Can you help me with the report?", "ช่วยฉันทำรายงานได้ไหม"],
+        ["Can you help me with this form?", "ช่วยฉันกรอกแบบฟอร์มนี้ได้ไหม"],
+        ["Can you help me with the boxes?", "ช่วยฉันยกกล่องได้ไหม"],
+      ],
+    },
+    {
+      en: "Sure, I can ___.",
+      th: "ได้เลย ฉัน ___ ได้",
+      examples: [
+        ["Sure, I can send it now.", "ได้เลย ฉันส่งให้ตอนนี้ได้"],
+        ["Sure, I can check it today.", "ได้เลย วันนี้ฉันตรวจให้ได้"],
+        ["Sure, I can call him back.", "ได้เลย ฉันโทรกลับหาเขาได้"],
+      ],
+    },
+    {
+      en: "Please give this to ___.",
+      th: "กรุณาเอาสิ่งนี้ให้ ___",
+      examples: [
+        ["Please give this to the site manager.", "กรุณาเอาสิ่งนี้ให้ผู้จัดการไซต์งาน"],
+        ["Please give this to Khun Ploy.", "กรุณาเอาสิ่งนี้ให้คุณพลอย"],
+        ["Please give this to the security guard.", "กรุณาเอาสิ่งนี้ให้ รปภ."],
+      ],
+    },
+    {
+      en: "Turn off ___, please.",
+      th: "กรุณาปิด ___",
+      examples: [
+        ["Turn off the light, please.", "กรุณาปิดไฟ"],
+        ["Turn off the machine, please.", "กรุณาปิดเครื่อง"],
+        ["Turn off your phone, please.", "กรุณาปิดโทรศัพท์"],
+      ],
+    },
+  ],
+  words: [
+    { word: "send", pos: "v", th: "ส่ง", example: "Can you send me the drawings?" },
+    { word: "check", pos: "v", th: "ตรวจ, เช็ก", example: "Please check the cables." },
+    { word: "sign", pos: "v", th: "เซ็นชื่อ", example: "Please sign here." },
+    { word: "call back", pos: "phr", th: "โทรกลับ", example: "Can you call me back at three?" },
+    { word: "help", pos: "v", th: "ช่วย", example: "Can you help me with this form?" },
+    { word: "give", pos: "v", th: "ให้", example: "Please give this to the site manager." },
+    { word: "forget", pos: "v", th: "ลืม", example: "Don't forget to sign in." },
+    { word: "form", pos: "n", th: "แบบฟอร์ม", example: "Please sign the visitor form." },
+    { word: "delivery note", pos: "n", th: "ใบส่งของ", example: "Please check the delivery note." },
+    { word: "document", pos: "n", th: "เอกสาร", example: "Where is the document?" },
+    { word: "copy", pos: "n", th: "สำเนา", example: "Can you send me a copy?" },
+    { word: "list", pos: "n", th: "รายการ", example: "Please check the list." },
+    { word: "turn off", pos: "phr", th: "ปิด (เครื่อง, ไฟ)", example: "Turn off the light, please." },
+    { word: "turn on", pos: "phr", th: "เปิด (เครื่อง, ไฟ)", example: "Please turn on the fan." },
+    { word: "sign in", pos: "phr", th: "ลงชื่อเข้า", example: "Please sign in at the security office." },
+    { word: "before", pos: "prep", th: "ก่อน", example: "Please send it before five." },
+    { word: "after", pos: "prep", th: "หลัง", example: "Call me back after lunch." },
+    { word: "right now", pos: "phr", th: "ตอนนี้เลย", example: "Sorry, I can't talk right now." },
+    { word: "of course", pos: "phr", th: "แน่นอน, ได้เลย", example: "Of course, I can help." },
+    { word: "no problem", pos: "phr", th: "ไม่มีปัญหา, ได้เลย", example: "No problem. I can send it today." },
+  ],
+  grammar: {
+    title: "Can you…? / Please… + imperatives",
+    th: "Can you + กริยา…? = ขอให้ช่วยแบบสุภาพ (Can you send me the report?) · Please + กริยา = ขอให้ทำ (Please sign here.) · ประโยคคำสั่ง ขึ้นต้นด้วยกริยาเลย ไม่มีประธาน (Check the cables.) ใส่ please ให้สุภาพขึ้น · ห้าม/เตือน: Don't + กริยา (Don't forget…) · ตอบรับ: Sure. / Of course. / No problem. · ปฏิเสธสุภาพ: Sorry, I can't … right now.",
+    examples: ["Can you call me back after lunch?", "Please check the delivery note.", "Don't forget to wear a helmet.", "Sure, I can send it now."],
+  },
+  dialogues: [
+    {
+      title: "A busy morning",
+      th: "เช้าที่วุ่นวาย",
+      lines: [
+        { who: "A", en: "Hi Anan. Can you help me with something?", th: "สวัสดีครับอนันต์ ช่วยอะไรหน่อยได้ไหมครับ" },
+        { who: "B", en: "Sure. What is it?", th: "ได้ครับ เรื่องอะไรครับ" },
+        { who: "A", en: "The cables are here. Please check the delivery note.", th: "สายเคเบิลมาถึงแล้ว ช่วยตรวจใบส่งของด้วยครับ" },
+        { who: "B", en: "OK. Do I need to sign it?", th: "ได้ครับ ต้องเซ็นด้วยไหมครับ" },
+        { who: "A", en: "Yes, please sign here and here.", th: "ครับ เซ็นตรงนี้กับตรงนี้ครับ" },
+        { who: "B", en: "No problem. Anything else?", th: "ไม่มีปัญหาครับ มีอะไรอีกไหมครับ" },
+        { who: "A", en: "Can you send me the new schedule today?", th: "วันนี้ช่วยส่งตารางงานใหม่ให้ผมได้ไหมครับ" },
+        { who: "B", en: "Sorry, I can't send it right now. I'm on site.", th: "ขอโทษครับ ตอนนี้ส่งไม่ได้ ผมอยู่ที่ไซต์งาน" },
+        { who: "A", en: "That's OK. Please send it before five o'clock.", th: "ไม่เป็นไรครับ ส่งก่อนห้าโมงเย็นนะครับ" },
+        { who: "B", en: "Sure. And can you call the vendor back? He called at ten.", th: "ได้ครับ แล้วช่วยโทรกลับหา vendor ด้วยได้ไหมครับ เขาโทรมาตอนสิบโมง" },
+        { who: "A", en: "Of course. I can call him after lunch.", th: "ได้เลยครับ ผมโทรหาเขาหลังพักเที่ยงได้" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "Can you send me the drawings?", q: "ผู้พูดขอให้ทำอะไร", options: ["ส่งแบบงานให้", "ตรวจแบบงาน", "เซ็นแบบงาน", "พิมพ์แบบงาน"] },
+    { kind: "choice", audio: "Please sign the delivery note.", q: "ต้องทำอะไรกับใบส่งของ", options: ["เซ็นชื่อ", "ถ่ายสำเนา", "ส่งอีเมล", "เก็บไว้ในโกดัง"] },
+    { kind: "choice", audio: "Can you call me back after lunch?", q: "ให้โทรกลับเมื่อไหร่", options: ["หลังพักเที่ยง", "ก่อนพักเที่ยง", "พรุ่งนี้เช้า", "ตอนนี้เลย"] },
+    { kind: "choice", audio: "Please send the report before five o'clock.", q: "ต้องส่งรายงานภายในกี่โมง", options: ["ก่อน 17:00", "หลัง 17:00", "ก่อน 15:00", "ก่อน 9:00"] },
+    { kind: "choice", audio: "Don't forget to wear a helmet.", q: "อย่าลืมทำอะไร", options: ["ใส่หมวกนิรภัย", "ลงชื่อเข้า", "ปิดไฟ", "ส่งรายงาน"] },
+    { kind: "choice", audio: "Sorry, I can't talk right now. I'm on site.", q: "ทำไมเขาคุยตอนนี้ไม่ได้", options: ["อยู่ที่ไซต์งาน", "อยู่ในประชุม", "กำลังขับรถ", "กำลังพักเที่ยง"] },
+    { kind: "choice", q: "___ you check the cables, please?", options: ["Can", "Are", "Do", "Please"] },
+    { kind: "choice", q: "Please ___ here.", options: ["sign", "signs", "signing", "to sign"] },
+    { kind: "choice", q: "___ forget to send the report.", options: ["Don't", "Not", "No", "Doesn't"] },
+    { kind: "choice", q: "Can you ___ me back at three?", options: ["call", "calls", "calling", "to call"] },
+    { kind: "dictation", audio: "Please check the delivery note." },
+    { kind: "dictation", audio: "Can you send me the schedule?" },
+  ],
+  task: {
+    kind: "speaking",
+    text: "Ask a colleague to do two things for you today. Say what to do and by when. Be polite and say thank you.",
+    th: "ขอให้เพื่อนร่วมงานช่วยทำ 2 อย่างวันนี้ บอกว่าทำอะไรและภายในเมื่อไหร่ พูดอย่างสุภาพและขอบคุณ",
+    checklist: ["ขอร้องด้วย Can you…? หรือ Please…", "ขอ 2 อย่าง", "บอกเวลา (before… / after…)", "ขอบคุณ (Thank you / Thanks)"],
+  },
+};

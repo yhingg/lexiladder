@@ -1,0 +1,167 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u04",
+  stage: 1,
+  n: 4,
+  title: "My job and my day",
+  th: "งานของฉันและกิจวัตรแต่ละวัน",
+  canDo: "ฉันเล่ากิจวัตรการทำงานในแต่ละวันของฉันได้",
+  frames: [
+    {
+      en: "I start work at ___.",
+      th: "ฉันเริ่มงานตอน ___",
+      examples: [
+        ["I start work at eight o'clock.", "ฉันเริ่มงานแปดโมง"],
+        ["I start work at seven thirty.", "ฉันเริ่มงานเจ็ดโมงครึ่ง"],
+        ["I start work at nine.", "ฉันเริ่มงานเก้าโมง"],
+      ],
+    },
+    {
+      en: "I usually ___ in the morning.",
+      th: "ปกติฉัน ___ ตอนเช้า",
+      examples: [
+        ["I usually check emails in the morning.", "ปกติฉันเช็กอีเมลตอนเช้า"],
+        ["I usually walk the site in the morning.", "ปกติฉันเดินตรวจไซต์งานตอนเช้า"],
+        ["I usually have a meeting in the morning.", "ปกติฉันมีประชุมตอนเช้า"],
+      ],
+    },
+    {
+      en: "Every day, I ___.",
+      th: "ทุกวันฉัน ___",
+      examples: [
+        ["Every day, I check the schedule.", "ทุกวันฉันเช็กตารางงาน"],
+        ["Every day, I talk to the contractor.", "ทุกวันฉันคุยกับผู้รับเหมา"],
+        ["Every day, I write a short report.", "ทุกวันฉันเขียนรายงานสั้น ๆ"],
+      ],
+    },
+    {
+      en: "I always ___.",
+      th: "ฉัน ___ เสมอ",
+      examples: [
+        ["I always wear a helmet on site.", "ฉันใส่หมวกนิรภัยที่ไซต์งานเสมอ"],
+        ["I always check the safety rules.", "ฉันเช็กกฎความปลอดภัยเสมอ"],
+        ["I always answer emails before lunch.", "ฉันตอบอีเมลก่อนพักเที่ยงเสมอ"],
+      ],
+    },
+    {
+      en: "I sometimes ___.",
+      th: "บางครั้งฉัน ___",
+      examples: [
+        ["I sometimes work on Saturday.", "บางครั้งฉันทำงานวันเสาร์"],
+        ["I sometimes visit the vendor.", "บางครั้งฉันไปพบ vendor"],
+        ["I sometimes stay late.", "บางครั้งฉันอยู่ทำงานดึก"],
+      ],
+    },
+    {
+      en: "My job is to ___.",
+      th: "หน้าที่ของฉันคือ ___",
+      examples: [
+        ["My job is to check the work on site.", "หน้าที่ของฉันคือตรวจงานที่ไซต์"],
+        ["My job is to plan the schedule.", "หน้าที่ของฉันคือวางแผนตารางงาน"],
+        ["My job is to talk to vendors.", "หน้าที่ของฉันคือคุยกับ vendor"],
+      ],
+    },
+    {
+      en: "I finish work at ___.",
+      th: "ฉันเลิกงานตอน ___",
+      examples: [
+        ["I finish work at five o'clock.", "ฉันเลิกงานห้าโมงเย็น"],
+        ["I finish work at six thirty.", "ฉันเลิกงานหกโมงครึ่ง"],
+        ["I finish work at seven.", "ฉันเลิกงานหนึ่งทุ่ม"],
+      ],
+    },
+    {
+      en: "On ___, I have a team meeting.",
+      th: "วัน ___ ฉันมีประชุมทีม",
+      examples: [
+        ["On Monday, I have a team meeting.", "วันจันทร์ฉันมีประชุมทีม"],
+        ["On Wednesday, I have a team meeting.", "วันพุธฉันมีประชุมทีม"],
+        ["On Friday, I have a team meeting.", "วันศุกร์ฉันมีประชุมทีม"],
+      ],
+    },
+    {
+      en: "Do you ___?",
+      th: "คุณ ___ ไหม",
+      examples: [
+        ["Do you work on Saturday?", "คุณทำงานวันเสาร์ไหม"],
+        ["Do you start at eight?", "คุณเริ่มงานแปดโมงไหม"],
+        ["Do you go to the site every day?", "คุณไปไซต์งานทุกวันไหม"],
+      ],
+    },
+    {
+      en: "My manager ___ every morning.",
+      th: "หัวหน้าของฉัน ___ ทุกเช้า",
+      examples: [
+        ["My manager calls me every morning.", "หัวหน้าโทรหาฉันทุกเช้า"],
+        ["My manager checks the schedule every morning.", "หัวหน้าเช็กตารางงานทุกเช้า"],
+        ["My manager visits the site every morning.", "หัวหน้ามาที่ไซต์งานทุกเช้า"],
+      ],
+    },
+  ],
+  words: [
+    { word: "start", pos: "v", th: "เริ่ม", example: "I start work at eight." },
+    { word: "finish", pos: "v", th: "เสร็จ, เลิก", example: "I finish work at five." },
+    { word: "always", pos: "adv", th: "เสมอ, ทุกครั้ง", example: "I always wear a helmet." },
+    { word: "usually", pos: "adv", th: "ปกติ, โดยทั่วไป", example: "I usually check emails first." },
+    { word: "sometimes", pos: "adv", th: "บางครั้ง", example: "I sometimes work on Saturday." },
+    { word: "never", pos: "adv", th: "ไม่เคย", example: "I never eat in the server room." },
+    { word: "every day", pos: "phr", th: "ทุกวัน", example: "I go to the site every day." },
+    { word: "check", pos: "v", th: "ตรวจ, เช็ก", example: "I check the schedule every day." },
+    { word: "email", pos: "n", th: "อีเมล", example: "I answer emails before lunch." },
+    { word: "report", pos: "n", th: "รายงาน", example: "I write a short report." },
+    { word: "schedule", pos: "n", th: "ตารางงาน", example: "The schedule is on the wall." },
+    { word: "lunch", pos: "n", th: "อาหารกลางวัน, พักเที่ยง", example: "We have lunch at twelve." },
+    { word: "safety", pos: "n", th: "ความปลอดภัย", example: "Safety is the first rule on site." },
+    { word: "helmet", pos: "n", th: "หมวกนิรภัย", example: "Please wear a helmet." },
+    { word: "visit", pos: "v", th: "ไปเยี่ยม, ไปพบ", example: "I sometimes visit the vendor." },
+    { word: "plan", pos: "v", th: "วางแผน", example: "My job is to plan the schedule." },
+    { word: "busy", pos: "adj", th: "ยุ่ง", example: "Monday is a busy day." },
+    { word: "stay late", pos: "phr", th: "อยู่ทำงานดึก", example: "I sometimes stay late." },
+    { word: "walk the site", pos: "phr", th: "เดินตรวจไซต์งาน", example: "I walk the site at ten." },
+    { word: "team meeting", pos: "n", th: "ประชุมทีม", example: "We have a team meeting on Monday." },
+  ],
+  grammar: {
+    title: "Present simple + always / usually / sometimes",
+    th: "ใช้เล่าสิ่งที่ทำเป็นประจำ I / You / We / They + กริยารูปปกติ (I check) · He / She / It + กริยาเติม s หรือ es (She checks, He goes) · คำถาม: Do you…? / Does he…? · คำบอกความถี่ always (เสมอ) usually (ปกติ) sometimes (บางครั้ง) never (ไม่เคย) วางไว้หน้ากริยา เช่น I usually start at eight.",
+    examples: ["I check emails every morning.", "My manager checks the schedule.", "Do you work on Saturday? — Sometimes.", "I always wear a helmet on site."],
+  },
+  dialogues: [
+    {
+      title: "Your working day",
+      th: "วันทำงานของคุณ",
+      lines: [
+        { who: "A", en: "What time do you start work, Somchai?", th: "คุณสมชายเริ่มงานกี่โมงคะ" },
+        { who: "B", en: "I usually start at eight o'clock.", th: "ปกติผมเริ่มแปดโมงครับ" },
+        { who: "A", en: "What do you do in the morning?", th: "ตอนเช้าคุณทำอะไรบ้างคะ" },
+        { who: "B", en: "I check emails and the schedule.", th: "ผมเช็กอีเมลและตารางงานครับ" },
+        { who: "A", en: "Do you go to the site every day?", th: "คุณไปไซต์งานทุกวันไหมคะ" },
+        { who: "B", en: "Yes. I always walk the site at ten.", th: "ครับ ผมเดินตรวจไซต์ตอนสิบโมงทุกวัน" },
+        { who: "A", en: "Do you work on Saturday?", th: "คุณทำงานวันเสาร์ไหมคะ" },
+        { who: "B", en: "Sometimes, when the project is very busy.", th: "บางครั้งครับ ตอนที่โครงการยุ่งมาก" },
+        { who: "A", en: "What time do you finish?", th: "คุณเลิกงานกี่โมงคะ" },
+        { who: "B", en: "I usually finish at six.", th: "ปกติผมเลิกหกโมงครับ" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "I start work at eight o'clock.", q: "เขาเริ่มงานกี่โมง", options: ["8:00", "9:00", "8:30", "6:00"] },
+    { kind: "choice", audio: "I sometimes work on Saturday.", q: "เขาทำงานวันเสาร์บ่อยแค่ไหน", options: ["บางครั้ง", "ทุกครั้ง", "ไม่เคย", "เฉพาะเดือนนี้"] },
+    { kind: "choice", audio: "My job is to plan the schedule.", q: "หน้าที่ของเขาคืออะไร", options: ["วางแผนตารางงาน", "ตรวจงานที่ไซต์", "คุยกับ vendor", "เขียนรายงาน"] },
+    { kind: "choice", audio: "I always wear a helmet on site.", q: "เขาทำอะไรทุกครั้งที่ไซต์งาน", options: ["ใส่หมวกนิรภัย", "เช็กอีเมล", "ประชุมทีม", "โทรหาหัวหน้า"] },
+    { kind: "choice", audio: "On Monday, I have a team meeting.", q: "ประชุมทีมวันไหน", options: ["วันจันทร์", "วันอังคาร", "วันพุธ", "วันศุกร์"] },
+    { kind: "choice", audio: "My manager checks the schedule every morning.", q: "หัวหน้าทำอะไรทุกเช้า", options: ["เช็กตารางงาน", "ไปไซต์งาน", "ส่งอีเมล", "โทรหา vendor"] },
+    { kind: "choice", q: "She ___ work at eight.", options: ["starts", "start", "starting", "is start"] },
+    { kind: "choice", q: "I usually ___ emails in the morning.", options: ["check", "checks", "checking", "to check"] },
+    { kind: "choice", q: "___ you work on Saturday?", options: ["Do", "Does", "Are", "Is"] },
+    { kind: "choice", q: "He ___ to the site every day.", options: ["goes", "go", "going", "is go"] },
+    { kind: "dictation", audio: "I usually start at eight o'clock." },
+    { kind: "dictation", audio: "I always check the schedule." },
+  ],
+  task: {
+    kind: "speaking",
+    text: "Tell a new colleague about your working day: when you start, what you do, and when you finish.",
+    th: "เล่าให้เพื่อนร่วมงานใหม่ฟังเรื่องวันทำงานของคุณ เริ่มงานกี่โมง ทำอะไรบ้าง และเลิกงานกี่โมง",
+    checklist: ["บอกเวลาเริ่มงาน (I start at…)", "เล่าสิ่งที่ทำ 2–3 อย่าง", "ใช้ always / usually / sometimes อย่างน้อย 1 คำ", "บอกเวลาเลิกงาน (I finish at…)"],
+  },
+};

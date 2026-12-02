@@ -1,0 +1,168 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u06",
+  stage: 1,
+  n: 6,
+  title: "People on the project",
+  th: "คนในโครงการ",
+  canDo: "ฉันแนะนำคนในโครงการได้ว่าเป็นใคร ทำงานให้ใคร และรับผิดชอบอะไร",
+  frames: [
+    {
+      en: "___ is our site manager.",
+      th: "___ เป็นผู้จัดการไซต์งานของเรา",
+      examples: [
+        ["Ploy is our site manager.", "พลอยเป็นผู้จัดการไซต์งานของเรา"],
+        ["Mr. Lee is our site manager.", "คุณลีเป็นผู้จัดการไซต์งานของเรา"],
+        ["Khun Anan is our site manager.", "คุณอนันต์เป็นผู้จัดการไซต์งานของเรา"],
+      ],
+    },
+    {
+      en: "He works for ___.",
+      th: "เขาทำงานให้ ___",
+      examples: [
+        ["He works for the client.", "เขาทำงานให้ลูกค้า"],
+        ["He works for the main contractor.", "เขาทำงานให้ผู้รับเหมาหลัก"],
+        ["He works for a cooling vendor.", "เขาทำงานให้ vendor ระบบทำความเย็น"],
+      ],
+    },
+    {
+      en: "She is the ___.",
+      th: "เธอเป็น ___",
+      examples: [
+        ["She is the project engineer.", "เธอเป็นวิศวกรโครงการ"],
+        ["She is the electrical engineer.", "เธอเป็นวิศวกรไฟฟ้า"],
+        ["She is the client's representative.", "เธอเป็นตัวแทนของลูกค้า"],
+      ],
+    },
+    {
+      en: "They are from ___.",
+      th: "พวกเขามาจาก ___",
+      examples: [
+        ["They are from the electrical contractor.", "พวกเขามาจากผู้รับเหมาไฟฟ้า"],
+        ["They are from Singapore.", "พวกเขามาจากสิงคโปร์"],
+        ["They are from the client's IT team.", "พวกเขามาจากทีมไอทีของลูกค้า"],
+      ],
+    },
+    {
+      en: "He has ___.",
+      th: "เขามี ___",
+      examples: [
+        ["He has ten years of experience.", "เขามีประสบการณ์สิบปี"],
+        ["He has a meeting at two.", "เขามีประชุมตอนบ่ายสอง"],
+        ["He has the drawings.", "แบบงานอยู่ที่เขา"],
+      ],
+    },
+    {
+      en: "She has a team of ___.",
+      th: "เธอมีทีม ___",
+      examples: [
+        ["She has a team of five engineers.", "เธอมีทีมวิศวกรห้าคน"],
+        ["She has a team of twenty workers.", "เธอมีทีมคนงานยี่สิบคน"],
+        ["She has a team of three people.", "เธอมีทีมสามคน"],
+      ],
+    },
+    {
+      en: "They have ___ on site today.",
+      th: "วันนี้พวกเขามี ___ ที่ไซต์งาน",
+      examples: [
+        ["They have ten workers on site today.", "วันนี้พวกเขามีคนงานสิบคนที่ไซต์งาน"],
+        ["They have two trucks on site today.", "วันนี้พวกเขามีรถบรรทุกสองคันที่ไซต์งาน"],
+        ["They have a crane on site today.", "วันนี้พวกเขามีเครนหนึ่งตัวที่ไซต์งาน"],
+      ],
+    },
+    {
+      en: "Who is ___?",
+      th: "ใครคือ ___",
+      examples: [
+        ["Who is the site manager?", "ใครคือผู้จัดการไซต์งาน"],
+        ["Who is the contact person?", "ใครคือผู้ประสานงาน"],
+        ["Who is the client's engineer?", "ใครคือวิศวกรของลูกค้า"],
+      ],
+    },
+    {
+      en: "___ is responsible for the power system.",
+      th: "___ รับผิดชอบระบบไฟฟ้า",
+      examples: [
+        ["Khun Anan is responsible for the power system.", "คุณอนันต์รับผิดชอบระบบไฟฟ้า"],
+        ["The electrical contractor is responsible for the power system.", "ผู้รับเหมาไฟฟ้ารับผิดชอบระบบไฟฟ้า"],
+        ["Our vendor is responsible for the power system.", "vendor ของเรารับผิดชอบระบบไฟฟ้า"],
+      ],
+    },
+    {
+      en: "Do you have ___?",
+      th: "คุณมี ___ ไหม",
+      examples: [
+        ["Do you have his phone number?", "คุณมีเบอร์โทรของเขาไหม"],
+        ["Do you have her email?", "คุณมีอีเมลของเธอไหม"],
+        ["Do you have the contractor's contact?", "คุณมีข้อมูลติดต่อของผู้รับเหมาไหม"],
+      ],
+    },
+  ],
+  words: [
+    { word: "client", pos: "n", th: "ลูกค้า (เจ้าของโครงการ)", example: "The client visits the site every Friday." },
+    { word: "contractor", pos: "n", th: "ผู้รับเหมา", example: "The contractor has ten workers here." },
+    { word: "subcontractor", pos: "n", th: "ผู้รับเหมาช่วง", example: "The subcontractor installs the cables." },
+    { word: "vendor", pos: "n", th: "ผู้ขาย, ผู้จัดหาอุปกรณ์", example: "The vendor sends the chillers next week." },
+    { word: "supplier", pos: "n", th: "ผู้จัดส่งสินค้า", example: "Our supplier is in Singapore." },
+    { word: "engineer", pos: "n", th: "วิศวกร", example: "She is an electrical engineer." },
+    { word: "site manager", pos: "n", th: "ผู้จัดการไซต์งาน", example: "Ploy is our site manager." },
+    { word: "project manager", pos: "n", th: "ผู้จัดการโครงการ", example: "The project manager checks the schedule." },
+    { word: "worker", pos: "n", th: "คนงาน", example: "They have twenty workers today." },
+    { word: "team", pos: "n", th: "ทีม", example: "She has a team of five." },
+    { word: "contact person", pos: "n", th: "ผู้ประสานงาน", example: "Who is the contact person?" },
+    { word: "responsible for", pos: "phr", th: "รับผิดชอบ", example: "He is responsible for cooling." },
+    { word: "experience", pos: "n", th: "ประสบการณ์", example: "He has ten years of experience." },
+    { word: "electrical", pos: "adj", th: "เกี่ยวกับไฟฟ้า", example: "The electrical team is here." },
+    { word: "mechanical", pos: "adj", th: "เกี่ยวกับเครื่องกล", example: "She is a mechanical engineer." },
+    { word: "representative", pos: "n", th: "ตัวแทน", example: "He is the client's representative." },
+    { word: "colleague", pos: "n", th: "เพื่อนร่วมงาน", example: "This is my colleague, Tom." },
+    { word: "introduce", pos: "v", th: "แนะนำ (ให้รู้จัก)", example: "Let me introduce the team." },
+    { word: "company", pos: "n", th: "บริษัท", example: "Which company do they work for?" },
+    { word: "drawing", pos: "n", th: "แบบงาน, แบบแปลน", example: "He has the drawings." },
+  ],
+  grammar: {
+    title: "he / she / they + have / has",
+    th: "He / She / It + has (She has a team.) · I / You / We / They + have (They have two trucks.) · คำถาม: Do you have…? / Does he have…? · He works / She works (กริยาเติม s) · ใช้ he กับผู้ชาย she กับผู้หญิง they กับหลายคน รวมถึงบริษัทหรือทีม เช่น The contractor? They are on site.",
+    examples: ["She is our site manager.", "He has ten years of experience.", "They have twenty workers on site.", "Does she have a team? — Yes, she has five engineers."],
+  },
+  dialogues: [
+    {
+      title: "Meet the team",
+      th: "รู้จักทีมงาน",
+      lines: [
+        { who: "A", en: "Welcome, Tom. Let me introduce the team.", th: "ยินดีต้อนรับครับคุณทอม ขอแนะนำทีมงานนะครับ" },
+        { who: "B", en: "Thank you.", th: "ขอบคุณครับ" },
+        { who: "A", en: "This is Ploy. She is our site manager.", th: "นี่คือพลอย เธอเป็นผู้จัดการไซต์งานของเรา" },
+        { who: "B", en: "Nice to meet you, Ploy.", th: "ยินดีที่ได้รู้จักครับคุณพลอย" },
+        { who: "A", en: "And this is Anan. He works for the electrical contractor.", th: "และนี่คืออนันต์ เขาทำงานให้ผู้รับเหมาไฟฟ้า" },
+        { who: "B", en: "How many workers do they have on site?", th: "พวกเขามีคนงานที่ไซต์กี่คนครับ" },
+        { who: "A", en: "They have twenty workers today.", th: "วันนี้มียี่สิบคนครับ" },
+        { who: "B", en: "Who is responsible for the cooling system?", th: "ใครรับผิดชอบระบบทำความเย็นครับ" },
+        { who: "A", en: "Mr. Lee. He works for the cooling vendor.", th: "คุณลีครับ เขาทำงานให้ vendor ระบบทำความเย็น" },
+        { who: "B", en: "Do you have his phone number?", th: "คุณมีเบอร์โทรของเขาไหมครับ" },
+        { who: "A", en: "Yes, here it is.", th: "มีครับ นี่ครับ" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "Ploy is our site manager.", q: "พลอยทำงานตำแหน่งอะไร", options: ["ผู้จัดการไซต์งาน", "วิศวกรไฟฟ้า", "ตัวแทนลูกค้า", "vendor"] },
+    { kind: "choice", audio: "He works for the electrical contractor.", q: "เขาทำงานให้ใคร", options: ["ผู้รับเหมาไฟฟ้า", "ลูกค้า", "vendor ระบบทำความเย็น", "ผู้จัดการไซต์งาน"] },
+    { kind: "choice", audio: "They have twenty workers on site today.", q: "วันนี้มีคนงานกี่คน", options: ["20", "12", "2", "200"] },
+    { kind: "choice", audio: "Mr. Lee is responsible for the cooling system.", q: "คุณลีรับผิดชอบอะไร", options: ["ระบบทำความเย็น", "ระบบไฟฟ้า", "ระบบเครือข่าย", "งานก่อสร้าง"] },
+    { kind: "choice", audio: "She has ten years of experience.", q: "เธอมีประสบการณ์กี่ปี", options: ["10 ปี", "2 ปี", "12 ปี", "1 ปี"] },
+    { kind: "choice", audio: "Do you have her email?", q: "ผู้พูดขออะไร", options: ["อีเมลของเธอ", "เบอร์โทรของเขา", "ชื่อของเธอ", "ตารางงาน"] },
+    { kind: "choice", q: "She ___ a team of five engineers.", options: ["has", "have", "is", "are"] },
+    { kind: "choice", q: "They ___ from the client's IT team.", options: ["are", "is", "am", "has"] },
+    { kind: "choice", q: "The contractor? ___ have ten workers on site.", options: ["They", "He", "She", "It"] },
+    { kind: "choice", q: "He ___ for the cooling vendor.", options: ["works", "work", "working", "is work"] },
+    { kind: "dictation", audio: "She is our site manager." },
+    { kind: "dictation", audio: "They have ten workers on site." },
+  ],
+  task: {
+    kind: "speaking",
+    text: "Introduce two people on your project to a new colleague: their names, their jobs and who they work for.",
+    th: "แนะนำคนในโครงการ 2 คนให้เพื่อนร่วมงานใหม่รู้จัก ชื่ออะไร ทำงานอะไร และทำงานให้ใคร",
+    checklist: ["บอกชื่อ 2 คน", "บอกตำแหน่งงาน (He is… / She is…)", "บอกว่าทำงานให้ใคร (works for…)", "ใช้ has หรือ have อย่างน้อย 1 ครั้ง"],
+  },
+};
