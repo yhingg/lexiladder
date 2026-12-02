@@ -83,11 +83,45 @@ const NUMBER_WORDS = [
   "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
   "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
 ];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const ORDINAL_END: Record<string, string> = {
+  one: "first", two: "second", three: "third", five: "fifth", eight: "eighth", nine: "ninth", twelve: "twelfth",
+};
+
+/** 0–9999 as spoken words, without "and" (e.g. 1500 → one thousand five hundred). */
+function numberWords(n: number): string[] {
+  if (n <= 20) return [NUMBER_WORDS[n]];
+  const out: string[] = [];
+  if (n >= 1000) out.push(...numberWords(Math.floor(n / 1000)), "thousand");
+  const h = Math.floor((n % 1000) / 100);
+  if (h) out.push(NUMBER_WORDS[h], "hundred");
+  const r = n % 100;
+  if (r && r <= 20) out.push(NUMBER_WORDS[r]);
+  else if (r) out.push(TENS[Math.floor(r / 10)], ...(r % 10 ? [NUMBER_WORDS[r % 10]] : []));
+  return out;
+}
+
+function digitToken(w: string): string[] {
+  // Leading zeros (phone numbers) and very long numbers are read digit by digit.
+  if ((w.length > 1 && w.startsWith("0")) || w.length > 4) return [...w].map((d) => NUMBER_WORDS[Number(d)]);
+  return numberWords(Number(w));
+}
+
+function ordinalWords(n: number): string {
+  const words = numberWords(n);
+  const last = words.pop()!;
+  const end = ORDINAL_END[last] ?? (last.endsWith("y") ? `${last.slice(0, -1)}ieth` : `${last}th`);
+  return [...words, end].join(" ");
+}
 
 export function normalizeWords(text: string): string[] {
   return text
     .toLowerCase()
     .replace(/[’‘`]/g, "'")
+    .replace(/\b(\d{1,2}):00\b/g, "$1 o'clock")
+    .replace(/\b(\d{1,2}):(\d{2})\b/g, "$1 $2")
+    .replace(/(\d),(?=\d{3}\b)/g, "$1")
+    .replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, (_, d: string) => ordinalWords(Number(d)))
     .replace(/\bcan't\b/g, "can not")
     .replace(/\bwon't\b/g, "will not")
     .replace(/n't\b/g, " not")
@@ -100,7 +134,7 @@ export function normalizeWords(text: string): string[] {
     .replace(/-/g, " ")
     .split(/\s+/)
     .filter(Boolean)
-    .map((w) => (/^\d+$/.test(w) && Number(w) <= 20 ? NUMBER_WORDS[Number(w)] : w));
+    .flatMap((w) => (/^\d+$/.test(w) ? digitToken(w) : [w]));
 }
 
 /** Longest-common-subsequence word match: returns which target words were heard. */
