@@ -4,7 +4,9 @@ import { grammarFor, type GrammarTopic } from "@/content/grammar";
 import { speakingFor, writingFor, type Prompt } from "@/content/prompts";
 import { WORDS, type Word } from "@/content/vocab";
 import { LEVELS } from "./cefr";
-import type { Profile } from "./types";
+import { stageInfo, unitsFor } from "@/content/roadmap";
+import { canTakeGate, currentUnit, liveRemedialTasks, nextStep, passedUnits } from "./roadmap";
+import type { Profile, RoadmapProgress, SrsCard, UnitStep } from "./types";
 
 export type TaskKind =
   | "vocab"
@@ -15,7 +17,10 @@ export type TaskKind =
   | "speaking"
   | "checkpoint"
   | "review"
-  | "reassess";
+  | "reassess"
+  | "unit"
+  | "gate"
+  | "remedial";
 
 export interface Task {
   id: string;
@@ -48,8 +53,14 @@ export const KIND_META: Record<TaskKind, { icon: string; label: string }> = {
   speaking: { icon: "🗣️", label: "Speaking" },
   checkpoint: { icon: "✅", label: "Weekly checkpoint" },
   review: { icon: "🔁", label: "Review" },
-  reassess: { icon: "🏁", label: "Reassessment" },
+  reassess: { icon: "📊", label: "Reassessment" },
+  unit: { icon: "🧩", label: "Unit" },
+  gate: { icon: "🏁", label: "Gate test" },
+  remedial: { icon: "🛠️", label: "บทซ่อม" },
 };
+
+/** The CEFR placement test now runs about every 3 months, as a progress check only. */
+export const REASSESS_DAYS = 84;
 
 export function skillLevels(profile: Profile): Record<Skill, Level> {
   return Object.fromEntries(
@@ -101,7 +112,13 @@ export function cyclePosition(profile: Profile, date: string) {
   };
 }
 
-export function dayPlan(profile: Profile, date: string): DayPlan | null {
+/** The roadmap drives the day whenever the learner's stage has authored units; otherwise the legacy cycle. */
+export function dayPlan(profile: Profile, date: string, rm?: RoadmapProgress | null): DayPlan | null {
+  if (rm && unitsFor(rm.stage).length && cyclePosition(profile, date)) return roadmapDayPlan(profile, rm, date);
+  return legacyDayPlan(profile, date);
+}
+
+export function legacyDayPlan(profile: Profile, date: string): DayPlan | null {
   const pos = cyclePosition(profile, date);
   if (!pos) return null;
   const { dayNumber, week, dayOfWeek } = pos;
@@ -186,4 +203,88 @@ export function dayPlan(profile: Profile, date: string): DayPlan | null {
 
 export function cycleDates(profile: Profile): string[] {
   return Array.from({ length: CYCLE_DAYS }, (_, i) => addDays(profile.planStart, i));
+}
+
+// ───────────── Roadmap day plan ─────────────
+
+const STEP_TH: Record<UnitStep, string> = {
+  listen: "ฟังให้คุ้นหู",
+  shadow: "พูดตาม (shadowing)",
+  frames: "ฝึกรูปประโยค",
+  use: "ใช้จริง",
+  quiz: "แบบทดสอบท้ายหน่วย",
+};
+
+const unitHref = (unitId: string, step: UnitStep, date: string, taskId?: string) =>
+  `/roadmap/unit/${unitId}?step=${step}&d=${date}${taskId ? `&t=${taskId}` : ""}`;
+
+export function roadmapDayPlan(profile: Profile, rm: RoadmapProgress, date: string): DayPlan {
+  const pos = cyclePosition(profile, date) ?? { dayNumber: 1, week: 1, dayOfWeek: 1, cycleOffset: 0 };
+  const offset = Math.max(0, diffDays(profile.planStart, date));
+  const level: Level = stageInfo(Math.min(rm.stage, 6))?.endLevel ?? "A2";
+  const lv = skillLevels(profile);
+  const q = `?d=${date}`;
+  const tasks: Task[] = [];
+  const protectedIds = new Set<string>();
+  const keep = (t: Task) => {
+    tasks.push(t);
+    protectedIds.add(t.id);
+  };
+
+  if (offset >= REASSESS_DAYS) {
+    keep({ id: "reassess", kind: "reassess", level: lv.use, minutes: 50, title: "3-monthly level check (CEFR + IELTS estimate)", th: "สอบวัดระดับรอบ 3 เดือน ใช้ดูความคืบหน้าภาพรวม ไม่มีผลกับการขึ้นด่าน", href: "/test?mode=reassess" });
+  }
+  keep({ id: "listening", kind: "listening", level: lv.listening, minutes: 15, title: "Listening Ladder", th: "ฝึกฟังทีละขั้น ฟังซ้ำจนผ่านแล้วค่อยขึ้นขั้นถัดไป", href: `/listen${q}` });
+
+  // Main task: remedial work, else the gate test, else the next step of the current unit.
+  const remedialTask = rm.remedial && liveRemedialTasks(rm.remedial).find((t) => !rm.remedial!.done.includes(t));
+  const unit = currentUnit(rm);
+  if (remedialTask) {
+    const [unitId, step] = remedialTask.split(":") as [string, UnitStep];
+    const u = unitsFor(rm.stage).find((x) => x.id === unitId);
+    keep({ id: "remedial", kind: "remedial", level, minutes: 20, title: `${u?.title ?? unitId}: ${step}`, th: `บทซ่อม: ${STEP_TH[step]} เพื่อเตรียมสอบด่านอีกครั้ง`, href: unitHref(unitId, step, date, "remedial") });
+  } else if (canTakeGate(rm, date).ok) {
+    keep({ id: "gate", kind: "gate", level, minutes: 50, title: `Stage ${rm.stage} gate test`, th: "สอบด่าน: ฟัง อ่าน ภาษา เขียน พูด ผ่านแล้วขึ้นด่านถัดไป", href: `/roadmap/gate${q}` });
+  } else if (unit) {
+    const step = nextStep(rm, unit.id) ?? "quiz";
+    keep({ id: "unit", kind: "unit", level, minutes: 20, title: unit.title, th: `${unit.th} · ${STEP_TH[step]}`, href: unitHref(unit.id, step, date) });
+  }
+
+  tasks.push({ id: "vocab", kind: "vocab", level, minutes: 10, title: "Unit words + review", th: "คำศัพท์ของหน่วย และทบทวนคำที่ถึงกำหนด", href: `/vocab${q}` });
+
+  const passed = passedUnits(rm);
+  if (pos.dayOfWeek === 7) {
+    tasks.push({ id: "review", kind: "review", level: lv.use, minutes: 10, title: "Fix your mistakes", th: "ทบทวนข้อที่เคยตอบผิด แล้วพักผ่อน", href: `/review${q}` });
+  } else if (passed.length) {
+    const r = passed[offset % passed.length];
+    const step: UnitStep = offset % 2 ? "frames" : "shadow";
+    tasks.push({ id: "unit:review", kind: "unit", level, minutes: 10, title: `Review: ${r.title}`, th: `ทวนหน่วยเก่า · ${STEP_TH[step]}`, href: unitHref(r.id, step, date, "unit:review") });
+    if (pos.dayNumber % 2 === 0) {
+      const u = passed[(offset >> 1) % passed.length];
+      tasks.push({ id: "unit:use", kind: "unit", level, minutes: 15, title: u.task.text, th: `ฝึกใช้จริงซ้ำ: ${u.task.th}`, href: unitHref(u.id, "use", date, "unit:use") });
+    }
+  }
+
+  // Too long for the learner's day: drop from the end, never the protected tasks.
+  const total = () => tasks.reduce((a, t) => a + t.minutes, 0);
+  for (let i = tasks.length - 1; i >= 0 && total() > profile.minutesPerDay; i--) {
+    if (!protectedIds.has(tasks[i].id)) tasks.splice(i, 1);
+  }
+
+  return { date, dayNumber: pos.dayNumber, week: pos.week, dayOfWeek: pos.dayOfWeek, tasks };
+}
+
+/** New words for today: words of the current unit not yet in the SRS deck. Ids are `u:<unitId>#<i>`. */
+export function unitNewWords(
+  rm: RoadmapProgress,
+  srs: Record<string, SrsCard>,
+  limit = NEW_WORDS_PER_DAY,
+): { id: string; word: string; pos: string; th: string; example: string }[] {
+  // Passed units first, so words of a unit finished quickly still reach SRS, then the current unit.
+  const cur = currentUnit(rm);
+  const units = [...passedUnits(rm), ...(cur ? [cur] : [])];
+  return units
+    .flatMap((unit) => unit.words.map((w, i) => ({ ...w, id: `u:${unit.id}#${i}` })))
+    .filter((w) => !srs[w.id])
+    .slice(0, limit);
 }

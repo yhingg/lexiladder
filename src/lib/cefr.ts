@@ -117,3 +117,16 @@ export function overallIelts(bands: number[]): number {
 export function formatScore(score: number): string {
   return score.toFixed(1);
 }
+
+/**
+ * Where a ladder score sits inside its CEFR level. Levels change at x.5,
+ * so A2 spans [1.5, 2.5) and Pre-A1 spans [0, 0.5). pct is 0–1.
+ */
+export function levelProgress(score: number): { level: LevelOrPre; next: Level | null; pct: number } {
+  const level = scoreToLevel(score);
+  const i = levelIndex(level);
+  const lower = i < 0 ? 0 : i + 0.5;
+  const width = i < 0 ? 0.5 : 1;
+  const next = i + 1 < LEVELS.length ? LEVELS[i + 1] : null;
+  return { level, next, pct: Math.min(1, Math.max(0, (score - lower) / width)) };
+}

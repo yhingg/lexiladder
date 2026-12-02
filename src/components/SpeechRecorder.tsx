@@ -18,7 +18,7 @@ interface Recognition {
   stop(): void;
 }
 
-function getRecognition(): Recognition | null {
+export function getRecognition(): Recognition | null {
   if (typeof window === "undefined") return null;
   const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
   const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;

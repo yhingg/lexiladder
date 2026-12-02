@@ -113,3 +113,49 @@ export interface PracticeLog {
   understanding: number; // 1–5
   minutes: number;
 }
+
+// ───────────── Career roadmap ─────────────
+
+export type UnitStep = "listen" | "shadow" | "frames" | "use" | "quiz";
+
+export interface UnitProgress {
+  done: UnitStep[];
+  best: Partial<Record<"frames" | "quiz", number>>;
+  passedAt?: string;
+}
+
+export type GateSection = "listening" | "reading" | "use" | "writing" | "speaking";
+
+export interface GateAttempt {
+  id: string;
+  stage: number;
+  formId: string;
+  date: string;
+  at: string;
+  status: "passed" | "failed" | "pending-ai";
+  sections: Record<GateSection, number | null>;
+  overall: number | null;
+  missed: string[];
+  writing: { text: string; feedback?: Feedback };
+  speaking: { text: string; feedback?: Feedback };
+}
+
+/** A task is `${unitId}:${UnitStep}`. */
+export interface RemedialPlan {
+  stage: number;
+  from: string;
+  until: string;
+  skills: GateSection[];
+  units: string[];
+  tasks: string[];
+  done: string[];
+}
+
+export interface RoadmapProgress {
+  stage: number; // 1–6; 7 = every stage passed
+  startStage: number;
+  units: Record<string, UnitProgress>;
+  gates: GateAttempt[];
+  remedial?: RemedialPlan;
+  reports: { key: string; at: string; note?: string }[];
+}

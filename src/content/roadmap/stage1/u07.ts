@@ -1,0 +1,168 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u07",
+  stage: 1,
+  n: 7,
+  title: "Making appointments",
+  th: "นัดหมาย",
+  canDo: "ฉันนัดประชุม เสนอเวลาใหม่ และยืนยันวันเวลากับคนอื่นได้",
+  frames: [
+    {
+      en: "Are you free on ___?",
+      th: "คุณว่าง ___ ไหม",
+      examples: [
+        ["Are you free on Monday?", "คุณว่างวันจันทร์ไหม"],
+        ["Are you free on Thursday afternoon?", "คุณว่างบ่ายวันพฤหัสบดีไหม"],
+        ["Are you free on the 15th?", "คุณว่างวันที่ 15 ไหม"],
+      ],
+    },
+    {
+      en: "I can meet at ___.",
+      th: "ฉันพบได้ตอน ___",
+      examples: [
+        ["I can meet at ten o'clock.", "ฉันพบได้ตอนสิบโมง"],
+        ["I can meet at two thirty.", "ฉันพบได้ตอนบ่ายสองครึ่ง"],
+        ["I can meet at nine tomorrow.", "ฉันพบได้พรุ่งนี้เก้าโมง"],
+      ],
+    },
+    {
+      en: "Sorry, I can't ___.",
+      th: "ขอโทษ ฉัน ___ ไม่ได้",
+      examples: [
+        ["Sorry, I can't come on Monday.", "ขอโทษ วันจันทร์ฉันมาไม่ได้"],
+        ["Sorry, I can't meet at nine.", "ขอโทษ เก้าโมงฉันพบไม่ได้"],
+        ["Sorry, I can't join the call today.", "ขอโทษ วันนี้ฉันเข้าร่วมคอลไม่ได้"],
+      ],
+    },
+    {
+      en: "Let's ___.",
+      th: "เรา ___ กันเถอะ",
+      examples: [
+        ["Let's meet on Friday.", "เราพบกันวันศุกร์เถอะ"],
+        ["Let's have a call at three.", "เราคุยโทรศัพท์กันตอนบ่ายสามเถอะ"],
+        ["Let's check the schedule together.", "เราดูตารางงานด้วยกันเถอะ"],
+      ],
+    },
+    {
+      en: "How about ___?",
+      th: "___ ดีไหม",
+      examples: [
+        ["How about Tuesday?", "วันอังคารดีไหม"],
+        ["How about ten thirty?", "สิบโมงครึ่งดีไหม"],
+        ["How about next week?", "สัปดาห์หน้าดีไหม"],
+      ],
+    },
+    {
+      en: "Can you come to ___?",
+      th: "คุณมาที่ ___ ได้ไหม",
+      examples: [
+        ["Can you come to the site on Monday?", "คุณมาที่ไซต์งานวันจันทร์ได้ไหม"],
+        ["Can you come to the meeting room at two?", "คุณมาที่ห้องประชุมตอนบ่ายสองได้ไหม"],
+        ["Can you come to our office tomorrow?", "พรุ่งนี้คุณมาที่สำนักงานเราได้ไหม"],
+      ],
+    },
+    {
+      en: "I'm busy on ___.",
+      th: "ฉันไม่ว่าง ___",
+      examples: [
+        ["I'm busy on Wednesday.", "ฉันไม่ว่างวันพุธ"],
+        ["I'm busy on Friday morning.", "ฉันไม่ว่างเช้าวันศุกร์"],
+        ["I'm busy on the 20th.", "ฉันไม่ว่างวันที่ 20"],
+      ],
+    },
+    {
+      en: "So, the meeting is on ___.",
+      th: "สรุปว่าประชุม ___",
+      examples: [
+        ["So, the meeting is on Thursday at ten.", "สรุปว่าประชุมวันพฤหัสบดีสิบโมง"],
+        ["So, the meeting is on Monday at two.", "สรุปว่าประชุมวันจันทร์บ่ายสอง"],
+        ["So, the meeting is on the 3rd at nine.", "สรุปว่าประชุมวันที่ 3 เก้าโมง"],
+      ],
+    },
+    {
+      en: "See you on ___.",
+      th: "แล้วพบกัน ___",
+      examples: [
+        ["See you on Monday.", "แล้วพบกันวันจันทร์"],
+        ["See you on Friday at ten.", "แล้วพบกันวันศุกร์สิบโมง"],
+        ["See you on the 12th.", "แล้วพบกันวันที่ 12"],
+      ],
+    },
+    {
+      en: "Is ___ OK for you?",
+      th: "___ สะดวกไหม",
+      examples: [
+        ["Is ten o'clock OK for you?", "สิบโมงสะดวกไหม"],
+        ["Is Thursday OK for you?", "วันพฤหัสบดีสะดวกไหม"],
+        ["Is the morning OK for you?", "ช่วงเช้าสะดวกไหม"],
+      ],
+    },
+  ],
+  words: [
+    { word: "free", pos: "adj", th: "ว่าง", example: "Are you free on Monday?" },
+    { word: "busy", pos: "adj", th: "ไม่ว่าง, ยุ่ง", example: "I'm busy on Friday." },
+    { word: "available", pos: "adj", th: "ว่าง, พร้อม (ทางการกว่า free)", example: "Is the engineer available today?" },
+    { word: "appointment", pos: "n", th: "การนัดหมาย", example: "I have an appointment at two." },
+    { word: "meeting", pos: "n", th: "การประชุม", example: "The meeting is on Thursday." },
+    { word: "call", pos: "n", th: "การโทร, การประชุมทางโทรศัพท์", example: "Let's have a call at three." },
+    { word: "confirm", pos: "v", th: "ยืนยัน", example: "Can you confirm the time?" },
+    { word: "suggest", pos: "v", th: "เสนอ, แนะนำ", example: "I suggest Tuesday morning." },
+    { word: "cancel", pos: "v", th: "ยกเลิก", example: "Sorry, I need to cancel the meeting." },
+    { word: "change", pos: "v", th: "เปลี่ยน", example: "Can we change the time?" },
+    { word: "tomorrow", pos: "adv", th: "พรุ่งนี้", example: "Can you come tomorrow?" },
+    { word: "next week", pos: "phr", th: "สัปดาห์หน้า", example: "How about next week?" },
+    { word: "morning", pos: "n", th: "ช่วงเช้า", example: "Is the morning OK for you?" },
+    { word: "afternoon", pos: "n", th: "ช่วงบ่าย", example: "I'm free on Thursday afternoon." },
+    { word: "calendar", pos: "n", th: "ปฏิทิน", example: "Let me check my calendar." },
+    { word: "join", pos: "v", th: "เข้าร่วม", example: "I can't join the call today." },
+    { word: "How about…?", pos: "phr", th: "…ดีไหม (ใช้เสนอ)", example: "How about ten thirty?" },
+    { word: "Let's…", pos: "phr", th: "…กันเถอะ (ใช้ชวน)", example: "Let's meet on Friday." },
+    { word: "See you…", pos: "phr", th: "แล้วพบกัน…", example: "See you on Monday." },
+    { word: "OK for you", pos: "phr", th: "สะดวกสำหรับคุณ", example: "Is Thursday OK for you?" },
+  ],
+  grammar: {
+    title: "can / can't + Let's…",
+    th: "can + กริยารูปปกติ = ทำได้ (I can meet at ten.) · can't = ทำไม่ได้ (I can't come on Monday.) · คำถาม: Can you come…? · ใช้ได้กับทุกคน ไม่เติม s (She can come. ไม่ใช่ She cans) · Let's + กริยา = ชวนทำด้วยกัน (Let's meet on Friday.) · How about + วัน/เวลา? = เสนอทางเลือก",
+    examples: ["I can meet on Tuesday.", "Sorry, I can't come on Monday.", "Let's have a call at three.", "How about Thursday? — Thursday is fine."],
+  },
+  dialogues: [
+    {
+      title: "Finding a time",
+      th: "หาเวลานัด",
+      lines: [
+        { who: "A", en: "Hi Mark, it's Niran. Are you free on Monday?", th: "สวัสดีครับมาร์ค นิรันดร์นะครับ วันจันทร์ว่างไหมครับ" },
+        { who: "B", en: "Sorry, I can't meet on Monday. I'm busy all day.", th: "ขอโทษครับ วันจันทร์ผมพบไม่ได้ ไม่ว่างทั้งวัน" },
+        { who: "A", en: "How about Tuesday morning?", th: "เช้าวันอังคารดีไหมครับ" },
+        { who: "B", en: "Yes, I can meet on Tuesday. What time?", th: "ได้ครับ วันอังคารผมพบได้ กี่โมงดีครับ" },
+        { who: "A", en: "Let's meet at ten o'clock.", th: "พบกันสิบโมงเถอะครับ" },
+        { who: "B", en: "Ten is difficult. Is eleven OK for you?", th: "สิบโมงลำบากหน่อยครับ สิบเอ็ดโมงสะดวกไหม" },
+        { who: "A", en: "Yes, eleven is fine. Can you come to the site?", th: "ได้ครับ สิบเอ็ดโมงได้ มาที่ไซต์งานได้ไหมครับ" },
+        { who: "B", en: "Sure. Where do we meet?", th: "ได้ครับ พบกันที่ไหนครับ" },
+        { who: "A", en: "At the security office, next to the gate.", th: "ที่ห้องรักษาความปลอดภัย ข้างประตูทางเข้าครับ" },
+        { who: "B", en: "Great. So, the meeting is on Tuesday at eleven.", th: "ดีครับ สรุปว่าประชุมวันอังคารสิบเอ็ดโมง" },
+        { who: "A", en: "That's right. See you on Tuesday.", th: "ถูกต้องครับ แล้วพบกันวันอังคาร" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "Sorry, I can't meet on Monday.", q: "ผู้พูดหมายความว่าอะไร", options: ["วันจันทร์ไม่สะดวก", "วันจันทร์สะดวก", "อยากเลื่อนมาเป็นวันจันทร์", "ประชุมวันจันทร์ยกเลิกแล้ว"] },
+    { kind: "choice", audio: "How about Tuesday morning?", q: "ผู้พูดเสนอเวลาไหน", options: ["เช้าวันอังคาร", "บ่ายวันอังคาร", "เช้าวันพฤหัสบดี", "เย็นวันอังคาร"] },
+    { kind: "choice", audio: "Let's meet at eleven o'clock.", q: "นัดกี่โมง", options: ["11:00", "10:00", "7:00", "11:30"] },
+    { kind: "choice", audio: "I'm busy on Friday afternoon.", q: "เขาไม่ว่างเมื่อไหร่", options: ["บ่ายวันศุกร์", "เช้าวันศุกร์", "บ่ายวันพุธ", "ทั้งวันศุกร์"] },
+    { kind: "choice", audio: "Can you come to the site tomorrow?", q: "ผู้พูดถามอะไร", options: ["พรุ่งนี้มาที่ไซต์งานได้ไหม", "วันนี้มาที่สำนักงานได้ไหม", "พรุ่งนี้โทรกลับได้ไหม", "พรุ่งนี้ส่งเอกสารได้ไหม"] },
+    { kind: "choice", audio: "So, the meeting is on Thursday at two.", q: "สรุปว่าประชุมเมื่อไหร่", options: ["วันพฤหัสบดี 14:00", "วันอังคาร 14:00", "วันพฤหัสบดี 12:00", "วันศุกร์ 14:00"] },
+    { kind: "choice", q: "I ___ meet on Monday. I'm busy.", options: ["can't", "can", "am", "don't can"] },
+    { kind: "choice", q: "___ meet at ten.", options: ["Let's", "Let", "Lets to", "Let us to"] },
+    { kind: "choice", q: "___ you free on Friday?", options: ["Are", "Is", "Do", "Can"] },
+    { kind: "choice", q: "She can ___ at three.", options: ["come", "comes", "coming", "to come"] },
+    { kind: "dictation", audio: "Are you free on Monday?" },
+    { kind: "dictation", audio: "Let's meet at ten o'clock." },
+  ],
+  task: {
+    kind: "writing",
+    text: "A vendor wants to meet on Monday, but you are busy. Reply: say you can't, suggest another day and time, and say where to meet.",
+    th: "vendor อยากนัดวันจันทร์แต่คุณไม่ว่าง ตอบกลับว่าไม่สะดวก เสนอวันและเวลาใหม่ และบอกสถานที่นัด",
+    checklist: ["บอกว่าวันนั้นไม่สะดวก (I can't…)", "เสนอวันและเวลาใหม่ (How about…? / Let's…)", "บอกสถานที่นัด", "ปิดท้าย (See you…)"],
+  },
+};

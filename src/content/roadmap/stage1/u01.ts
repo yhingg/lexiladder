@@ -1,0 +1,168 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u01",
+  stage: 1,
+  n: 1,
+  title: "Hello, I'm…",
+  th: "แนะนำตัวในการประชุมเปิดโครงการ",
+  canDo: "ฉันแนะนำตัว บอกชื่อ ตำแหน่ง และบริษัทของฉันเป็นภาษาอังกฤษได้",
+  frames: [
+    {
+      en: "Hello, I'm ___.",
+      th: "สวัสดี ฉันชื่อ ___",
+      examples: [
+        ["Hello, I'm Somchai.", "สวัสดีครับ ผมชื่อสมชาย"],
+        ["Hello, I'm Anna.", "สวัสดีค่ะ ฉันชื่อแอนนา"],
+        ["Hello, I'm David Lee.", "สวัสดีครับ ผมชื่อเดวิด ลี"],
+      ],
+    },
+    {
+      en: "My name is ___.",
+      th: "ฉันชื่อ ___",
+      examples: [
+        ["My name is Nok.", "ฉันชื่อนก"],
+        ["My name is Raj Kumar.", "ผมชื่อราช กุมาร์"],
+        ["My name is Mali.", "ฉันชื่อมะลิ"],
+      ],
+    },
+    {
+      en: "I'm a ___.",
+      th: "ฉันเป็น ___",
+      examples: [
+        ["I'm a project engineer.", "ฉันเป็นวิศวกรโครงการ"],
+        ["I'm a site manager.", "ฉันเป็นผู้จัดการไซต์งาน"],
+        ["I'm a project coordinator.", "ฉันเป็นผู้ประสานงานโครงการ"],
+        ["I'm a data center technician.", "ฉันเป็นช่างเทคนิคดาต้าเซ็นเตอร์"],
+      ],
+    },
+    {
+      en: "I work for ___.",
+      th: "ฉันทำงานให้ ___",
+      examples: [
+        ["I work for a construction company.", "ฉันทำงานให้บริษัทก่อสร้าง"],
+        ["I work for an engineering company.", "ฉันทำงานให้บริษัทวิศวกรรม"],
+        ["I work for the client.", "ฉันทำงานให้ฝั่งลูกค้า"],
+      ],
+    },
+    {
+      en: "I work on the ___ project.",
+      th: "ฉันทำงานในโครงการ ___",
+      examples: [
+        ["I work on the data center project.", "ฉันทำงานในโครงการดาต้าเซ็นเตอร์"],
+        ["I work on the Bangna project.", "ฉันทำงานในโครงการบางนา"],
+        ["I work on the cooling project.", "ฉันทำงานในโครงการระบบทำความเย็น"],
+      ],
+    },
+    {
+      en: "This is ___.",
+      th: "นี่คือ ___ (แนะนำคนอื่น)",
+      examples: [
+        ["This is my manager, David.", "นี่คือเดวิด หัวหน้าของฉัน"],
+        ["This is Raj. He's an engineer.", "นี่คือราช เขาเป็นวิศวกร"],
+        ["This is our client, Ms. Lee.", "นี่คือคุณลี ลูกค้าของเรา"],
+      ],
+    },
+    {
+      en: "Nice to meet you, ___.",
+      th: "ยินดีที่ได้รู้จัก ___",
+      examples: [
+        ["Nice to meet you, Anna.", "ยินดีที่ได้รู้จักค่ะ คุณแอนนา"],
+        ["Nice to meet you, Mr. Tan.", "ยินดีที่ได้รู้จักครับ คุณแทน"],
+        ["Nice to meet you, Raj.", "ยินดีที่ได้รู้จักครับ คุณราช"],
+      ],
+    },
+    {
+      en: "What's your ___?",
+      th: "___ ของคุณคืออะไร",
+      examples: [
+        ["What's your name?", "คุณชื่ออะไร"],
+        ["What's your job?", "คุณทำงานตำแหน่งอะไร"],
+        ["What's your email?", "อีเมลของคุณคืออะไร"],
+      ],
+    },
+    {
+      en: "Are you the ___?",
+      th: "คุณคือ ___ ใช่ไหม",
+      examples: [
+        ["Are you the project manager?", "คุณคือผู้จัดการโครงการใช่ไหม"],
+        ["Are you the new engineer?", "คุณคือวิศวกรคนใหม่ใช่ไหม"],
+        ["Are you the site manager?", "คุณคือผู้จัดการไซต์งานใช่ไหม"],
+      ],
+    },
+    {
+      en: "I'm from ___.",
+      th: "ฉันมาจาก ___",
+      examples: [
+        ["I'm from Thailand.", "ฉันมาจากประเทศไทย"],
+        ["I'm from Bangkok.", "ฉันมาจากกรุงเทพฯ"],
+        ["I'm from India.", "ฉันมาจากอินเดีย"],
+        ["I'm from Singapore.", "ฉันมาจากสิงคโปร์"],
+      ],
+    },
+  ],
+  words: [
+    { word: "name", pos: "n", th: "ชื่อ", example: "My name is Somchai." },
+    { word: "job", pos: "n", th: "งาน, ตำแหน่งงาน", example: "What's your job?" },
+    { word: "job title", pos: "n", th: "ชื่อตำแหน่งงาน", example: "My job title is project engineer." },
+    { word: "company", pos: "n", th: "บริษัท", example: "I work for a construction company." },
+    { word: "project", pos: "n", th: "โครงการ", example: "This is a big project." },
+    { word: "engineer", pos: "n", th: "วิศวกร", example: "Raj is an electrical engineer." },
+    { word: "manager", pos: "n", th: "ผู้จัดการ, หัวหน้า", example: "Anna is the project manager." },
+    { word: "client", pos: "n", th: "ลูกค้า (ผู้ว่าจ้าง)", example: "This is our client, Ms. Lee." },
+    { word: "contractor", pos: "n", th: "ผู้รับเหมา", example: "The contractor is on site today." },
+    { word: "vendor", pos: "n", th: "ผู้ขาย, ผู้จัดหาอุปกรณ์", example: "David is from the cooling vendor." },
+    { word: "team", pos: "n", th: "ทีม", example: "Welcome to the team." },
+    { word: "colleague", pos: "n", th: "เพื่อนร่วมงาน", example: "This is my colleague, Mali." },
+    { word: "site", pos: "n", th: "ไซต์งาน, หน้างาน", example: "I work on site every day." },
+    { word: "data center", pos: "n", th: "ศูนย์ข้อมูล (ดาต้าเซ็นเตอร์)", example: "We build a data center." },
+    { word: "office", pos: "n", th: "สำนักงาน", example: "The office is in Bangkok." },
+    { word: "meet", pos: "v", th: "พบ, เจอ", example: "Nice to meet you." },
+    { word: "work", pos: "v", th: "ทำงาน", example: "I work for an engineering company." },
+    { word: "new", pos: "adj", th: "ใหม่", example: "Are you the new engineer?" },
+    { word: "welcome", pos: "v", th: "ต้อนรับ", example: "Welcome to the project." },
+    { word: "kickoff meeting", pos: "n", th: "ประชุมเปิดโครงการ", example: "The kickoff meeting is today." },
+  ],
+  grammar: {
+    title: "be (am / is / are) + my / your",
+    th: "I ใช้ am · He / She / It ใช้ is · You / We / They ใช้ are พูดแบบย่อได้: I'm, you're, he's, she's, it's, we're, they're คำว่า my (ของฉัน) your (ของคุณ) our (ของเรา) วางหน้าคำนาม เช่น my name, your job ถามด้วยการสลับ be ไปไว้หน้าประโยค เช่น Are you the manager?",
+    examples: ["I am Anna. → I'm Anna.", "She is our client. → She's our client.", "We are on the same team.", "Are you the site manager? — Yes, I am."],
+  },
+  dialogues: [
+    {
+      title: "At the kickoff meeting",
+      th: "ในประชุมเปิดโครงการ",
+      lines: [
+        { who: "A", en: "Hello, I'm Anna. I'm the project manager.", th: "สวัสดีค่ะ ฉันชื่อแอนนา เป็นผู้จัดการโครงการ" },
+        { who: "B", en: "Hi Anna. My name is Somchai.", th: "สวัสดีครับคุณแอนนา ผมชื่อสมชาย" },
+        { who: "A", en: "Nice to meet you, Somchai. What's your job?", th: "ยินดีที่ได้รู้จักค่ะ คุณสมชายทำงานตำแหน่งอะไรคะ" },
+        { who: "B", en: "I'm a site engineer.", th: "ผมเป็นวิศวกรไซต์งานครับ" },
+        { who: "B", en: "I work for a Thai construction company.", th: "ผมทำงานให้บริษัทก่อสร้างของไทย" },
+        { who: "A", en: "Great. Are you on the data center project?", th: "ดีเลยค่ะ คุณอยู่ในโครงการดาต้าเซ็นเตอร์ใช่ไหมคะ" },
+        { who: "B", en: "Yes, I am. This is my colleague, Mali.", th: "ใช่ครับ นี่คือมะลิ เพื่อนร่วมงานของผม" },
+        { who: "B", en: "She's our electrical engineer.", th: "เธอเป็นวิศวกรไฟฟ้าของเรา" },
+        { who: "A", en: "Nice to meet you both. Welcome to the team.", th: "ยินดีที่ได้รู้จักทั้งสองคนค่ะ ยินดีต้อนรับสู่ทีม" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "I'm a site engineer.", q: "เขาทำงานตำแหน่งอะไร", options: ["Site engineer", "Project manager", "Driver", "Client"] },
+    { kind: "choice", audio: "My name is Raj.", q: "เขาชื่ออะไร", options: ["Raj", "Ray", "Rich", "Ross"] },
+    { kind: "choice", audio: "I work for an engineering company.", q: "เขาทำงานให้บริษัทแบบไหน", options: ["บริษัทวิศวกรรม", "บริษัทก่อสร้าง", "โรงแรม", "ธนาคาร"] },
+    { kind: "choice", audio: "This is David. He's our client.", q: "David เป็นใคร", options: ["ลูกค้า", "ผู้รับเหมา", "หัวหน้าของผู้พูด", "วิศวกร"] },
+    { kind: "choice", audio: "Nice to meet you.", q: "ควรตอบว่าอะไร", options: ["Nice to meet you too.", "Yes, I am.", "I'm a manager.", "Goodbye."] },
+    { kind: "choice", audio: "Are you the project manager?", q: "ถ้าใช่ ควรตอบว่าอะไร", options: ["Yes, I am.", "Yes, I is.", "Yes, I are.", "Yes, I be."] },
+    { kind: "choice", q: "I ___ a project engineer.", options: ["am", "is", "are", "be"] },
+    { kind: "choice", q: "She ___ our client.", options: ["is", "am", "are", "be"] },
+    { kind: "choice", q: "What's ___ name?", options: ["your", "you", "you're", "yours"] },
+    { kind: "choice", q: "Raj and Mali ___ engineers.", options: ["are", "is", "am", "be"] },
+    { kind: "dictation", audio: "Hello, I'm Anna." },
+    { kind: "dictation", audio: "I work on the data center project." },
+  ],
+  task: {
+    kind: "speaking",
+    text: "Introduce yourself at a project kickoff meeting. Say your name, job and company.",
+    th: "แนะนำตัวในการประชุมเปิดโครงการ บอกชื่อ ตำแหน่ง และบริษัทของคุณ",
+    checklist: ["บอกชื่อ (My name is… / I'm…)", "บอกตำแหน่งงาน (I'm a…)", "บอกบริษัทหรือโครงการ (I work for… / I work on…)", "ปิดด้วย Nice to meet you."],
+  },
+};

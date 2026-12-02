@@ -43,7 +43,7 @@ export async function assess(opts: {
   prompt: string;
   text: string;
   targetLevel?: string;
-}): Promise<Feedback> {
+}, request?: { timeout?: number; maxRetries?: number }): Promise<Feedback> {
   const what =
     opts.kind === "writing"
       ? "a piece of writing"
@@ -71,7 +71,7 @@ ${opts.text}
 </answer>`,
       },
     ],
-  });
+  }, request);
 
   if (response.stop_reason === "refusal") throw new Error("The AI declined to assess this text.");
   if (!response.parsed_output) throw new Error("The AI response could not be read. Please try again.");

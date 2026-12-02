@@ -1,0 +1,167 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u02",
+  stage: 1,
+  n: 2,
+  title: "Sorry, could you say that again?",
+  th: "ขอให้พูดซ้ำ พูดช้าลง หรือสะกดให้ฟัง",
+  canDo: "ฉันขอให้อีกฝ่ายพูดซ้ำ พูดช้าลง หรือสะกดคำได้เมื่อฟังไม่ทัน",
+  frames: [
+    {
+      en: "Sorry, could you ___?",
+      th: "ขอโทษ ช่วย ___ ได้ไหม",
+      examples: [
+        ["Sorry, could you say that again?", "ขอโทษครับ ช่วยพูดอีกครั้งได้ไหม"],
+        ["Sorry, could you repeat that?", "ขอโทษค่ะ ช่วยพูดซ้ำได้ไหม"],
+        ["Sorry, could you speak more slowly?", "ขอโทษครับ ช่วยพูดช้าลงหน่อยได้ไหม"],
+      ],
+    },
+    {
+      en: "Could you spell ___, please?",
+      th: "ช่วยสะกด ___ หน่อยได้ไหม",
+      examples: [
+        ["Could you spell your name, please?", "ช่วยสะกดชื่อของคุณหน่อยได้ไหม"],
+        ["Could you spell that, please?", "ช่วยสะกดคำนั้นหน่อยได้ไหม"],
+        ["Could you spell the company name, please?", "ช่วยสะกดชื่อบริษัทหน่อยได้ไหม"],
+      ],
+    },
+    {
+      en: "Please speak ___.",
+      th: "ช่วยพูด ___ หน่อย",
+      examples: [
+        ["Please speak slowly.", "ช่วยพูดช้า ๆ หน่อย"],
+        ["Please speak more slowly.", "ช่วยพูดช้าลงอีกหน่อย"],
+        ["Please speak a little louder.", "ช่วยพูดดังขึ้นอีกนิด"],
+      ],
+    },
+    {
+      en: "I don't understand ___.",
+      th: "ฉันไม่เข้าใจ ___",
+      examples: [
+        ["I don't understand this word.", "ฉันไม่เข้าใจคำนี้"],
+        ["I don't understand the question.", "ฉันไม่เข้าใจคำถาม"],
+        ["I don't understand the email.", "ฉันไม่เข้าใจอีเมลฉบับนี้"],
+      ],
+    },
+    {
+      en: "What does ___ mean?",
+      th: "___ แปลว่าอะไร",
+      examples: [
+        ["What does UPS mean?", "UPS หมายถึงอะไร"],
+        ["What does deadline mean?", "deadline แปลว่าอะไร"],
+        ["What does this word mean?", "คำนี้แปลว่าอะไร"],
+      ],
+    },
+    {
+      en: "How do you spell ___?",
+      th: "___ สะกดอย่างไร",
+      examples: [
+        ["How do you spell your name?", "ชื่อของคุณสะกดอย่างไร"],
+        ["How do you spell that?", "คำนั้นสะกดอย่างไร"],
+        ["How do you spell your last name?", "นามสกุลของคุณสะกดอย่างไร"],
+      ],
+    },
+    {
+      en: "Do you mean ___?",
+      th: "คุณหมายถึง ___ ใช่ไหม",
+      examples: [
+        ["Do you mean Monday?", "คุณหมายถึงวันจันทร์ใช่ไหม"],
+        ["Do you mean the server room?", "คุณหมายถึงห้องเซิร์ฟเวอร์ใช่ไหม"],
+        ["Do you mean fifteen or fifty?", "คุณหมายถึงสิบห้าหรือห้าสิบ"],
+      ],
+    },
+    {
+      en: "Can you write ___ for me?",
+      th: "ช่วยเขียน ___ ให้ฉันได้ไหม",
+      examples: [
+        ["Can you write it for me?", "ช่วยเขียนให้ฉันดูได้ไหม"],
+        ["Can you write the date for me?", "ช่วยเขียนวันที่ให้ฉันได้ไหม"],
+        ["Can you write the number for me?", "ช่วยเขียนตัวเลขให้ฉันได้ไหม"],
+      ],
+    },
+    {
+      en: "Let me ___.",
+      th: "ขอฉัน ___ (ขอเวลา)",
+      examples: [
+        ["Let me check.", "ขอเช็กก่อนนะ"],
+        ["Let me write it down.", "ขอจดไว้ก่อนนะ"],
+        ["Let me ask my manager.", "ขอถามหัวหน้าก่อนนะ"],
+      ],
+    },
+    {
+      en: "Is that ___?",
+      th: "นั่น ___ ใช่ไหม (ทวนให้แน่ใจ)",
+      examples: [
+        ["Is that right?", "ถูกต้องไหม"],
+        ["Is that B for Bangkok?", "ตัว B แบบ Bangkok ใช่ไหม"],
+        ["Is that fifteen?", "สิบห้าใช่ไหม"],
+      ],
+    },
+  ],
+  words: [
+    { word: "again", pos: "adv", th: "อีกครั้ง", example: "Could you say that again?" },
+    { word: "repeat", pos: "v", th: "พูดซ้ำ, ทำซ้ำ", example: "Could you repeat that, please?" },
+    { word: "slowly", pos: "adv", th: "อย่างช้า ๆ", example: "Please speak slowly." },
+    { word: "loud", pos: "adj", th: "ดัง", example: "The generator is very loud." },
+    { word: "spell", pos: "v", th: "สะกด", example: "How do you spell your name?" },
+    { word: "letter", pos: "n", th: "ตัวอักษร", example: "The first letter is T." },
+    { word: "understand", pos: "v", th: "เข้าใจ", example: "I don't understand this word." },
+    { word: "mean", pos: "v", th: "หมายถึง, แปลว่า", example: "What does UPS mean?" },
+    { word: "word", pos: "n", th: "คำ", example: "This word is new for me." },
+    { word: "question", pos: "n", th: "คำถาม", example: "I have a question." },
+    { word: "answer", pos: "n", th: "คำตอบ", example: "Thank you for the answer." },
+    { word: "check", pos: "v", th: "ตรวจดู, เช็ก", example: "Let me check." },
+    { word: "write down", pos: "v", th: "จดไว้", example: "Let me write it down." },
+    { word: "ask", pos: "v", th: "ถาม", example: "Let me ask my manager." },
+    { word: "explain", pos: "v", th: "อธิบาย", example: "Could you explain that?" },
+    { word: "correct", pos: "adj", th: "ถูกต้อง", example: "Is that correct?" },
+    { word: "last name", pos: "n", th: "นามสกุล", example: "My last name is Tan." },
+    { word: "deadline", pos: "n", th: "กำหนดส่ง, เส้นตาย", example: "The deadline is Friday." },
+    { word: "sure", pos: "adv", th: "ได้เลย, แน่นอน", example: "Sure. No problem." },
+    { word: "no problem", pos: "phr", th: "ไม่มีปัญหา, ได้เลย", example: "No problem. I can repeat." },
+  ],
+  grammar: {
+    title: "Could you…? / Can you…?",
+    th: "ใช้ขอร้องอย่างสุภาพ: Could you + กริยารูปปกติ + ... ? เช่น Could you repeat that? Could สุภาพกว่า Can เล็กน้อย เติม please ท้ายประโยคให้สุภาพขึ้น ขึ้นต้นด้วย Sorry, ... ก็ได้ อีกฝ่ายมักตอบว่า Sure. / Of course. / No problem. ถ้าไม่เข้าใจ พูดว่า I don't understand. (ใช้ don't + กริยา)",
+    examples: ["Could you say that again, please?", "Can you speak more slowly?", "Sorry, I don't understand.", "Sure. No problem."],
+  },
+  dialogues: [
+    {
+      title: "A call from a vendor",
+      th: "โทรศัพท์จาก vendor",
+      lines: [
+        { who: "A", en: "Hi, this is David from the cooling company.", th: "สวัสดีครับ ผมเดวิดจากบริษัทระบบทำความเย็น" },
+        { who: "B", en: "Sorry, could you say that again?", th: "ขอโทษครับ ช่วยพูดอีกครั้งได้ไหม" },
+        { who: "A", en: "Sure. I'm David. I'm from the cooling company.", th: "ได้ครับ ผมเดวิด มาจากบริษัทระบบทำความเย็น" },
+        { who: "B", en: "Thank you. Could you spell your last name, please?", th: "ขอบคุณครับ ช่วยสะกดนามสกุลหน่อยได้ไหม" },
+        { who: "A", en: "Yes. It's T-A-N. Tan.", th: "ได้ครับ T-A-N แทน" },
+        { who: "B", en: "T-A-N. Thank you, Mr. Tan.", th: "T-A-N ขอบคุณครับคุณแทน" },
+        { who: "A", en: "We need the room plan by Friday.", th: "เราต้องการแผนผังห้องภายในวันศุกร์" },
+        { who: "B", en: "Sorry, I don't understand. Please speak more slowly.", th: "ขอโทษครับ ผมไม่เข้าใจ ช่วยพูดช้าลงหน่อย" },
+        { who: "A", en: "No problem. We need the room plan. By Friday.", th: "ไม่มีปัญหาครับ เราต้องการแผนผังห้อง ภายในวันศุกร์" },
+        { who: "B", en: "OK. The room plan by Friday. Let me write it down.", th: "โอเคครับ แผนผังห้องภายในวันศุกร์ ขอจดไว้ก่อน" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "Could you speak more slowly, please?", q: "ผู้พูดขอให้ทำอะไร", options: ["พูดช้าลง", "พูดดังขึ้น", "สะกดชื่อ", "เขียนให้ดู"] },
+    { kind: "choice", audio: "Could you spell your name, please?", q: "ผู้พูดขอให้ทำอะไร", options: ["สะกดชื่อ", "พูดซ้ำ", "บอกเบอร์โทร", "เขียนอีเมล"] },
+    { kind: "choice", audio: "My last name is Tan. T-A-N.", q: "นามสกุลสะกดว่าอะไร", options: ["TAN", "TEN", "DAN", "TAM"] },
+    { kind: "choice", audio: "Sorry, I don't understand.", q: "ผู้พูดหมายความว่าอะไร", options: ["ไม่เข้าใจ", "ไม่เห็นด้วย", "ไม่ว่าง", "ไม่รู้จักคนนี้"] },
+    { kind: "choice", audio: "Let me write it down.", q: "ผู้พูดจะทำอะไร", options: ["จดไว้", "โทรกลับ", "ถามหัวหน้า", "ส่งอีเมล"] },
+    { kind: "choice", audio: "We need the room plan by Friday.", q: "ต้องการแผนผังห้องภายในวันไหน", options: ["วันศุกร์", "วันจันทร์", "วันพฤหัสบดี", "วันเสาร์"] },
+    { kind: "choice", q: "___ you say that again, please?", options: ["Could", "Do", "Are", "Is"] },
+    { kind: "choice", q: "What does this word ___?", options: ["mean", "means", "meaning", "to mean"] },
+    { kind: "choice", q: "How do you ___ your name?", options: ["spell", "spells", "spelling", "to spell"] },
+    { kind: "choice", q: "Sorry, I ___ understand.", options: ["don't", "not", "no", "am not"] },
+    { kind: "dictation", audio: "Sorry, could you say that again?" },
+    { kind: "dictation", audio: "Please speak more slowly." },
+  ],
+  task: {
+    kind: "speaking",
+    text: "A vendor calls you and speaks too fast. Ask him to repeat, to slow down and to spell his name. Then check the information.",
+    th: "vendor โทรมาและพูดเร็วเกินไป ขอให้เขาพูดซ้ำ พูดช้าลง และสะกดชื่อ แล้วทวนข้อมูลกลับ",
+    checklist: ["ขอให้พูดซ้ำ (say that again / repeat)", "ขอให้พูดช้าลง (more slowly)", "ขอให้สะกดชื่อ (spell)", "ทวนข้อมูลกลับ (Is that…? / Do you mean…?)"],
+  },
+};
