@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { LevelBadge, SkillLadder } from "@/components/Level";
-import { getDay, getProfile, getTest, listDays } from "@/lib/store";
+import { getDay, getProfile, getRoadmap, getTest, listDays } from "@/lib/store";
 import { addDays, formatThaiDate, today } from "@/lib/date";
-import { dayPlan, KIND_META, weakestSkill } from "@/lib/plan";
+import { dayPlan, KIND_META, REASSESS_DAYS, weakestSkill } from "@/lib/plan";
+import { currentUnit } from "@/lib/roadmap";
+import { stageInfo, unitsFor } from "@/content/roadmap";
 import { LEVEL_INFO, nextLevel, scoreToLevel, SKILL_INFO } from "@/lib/cefr";
 import type { DayLog } from "@/lib/types";
 
@@ -11,12 +13,11 @@ export default async function TodayPage() {
   if (!profile) return <Welcome />;
 
   const date = today();
-  const [plan, log, days, test] = await Promise.all([
-    dayPlan(profile, date),
-    getDay(date),
-    listDays(),
-    getTest(profile.lastTestId),
-  ]);
+  const [rm, log, days, test] = await Promise.all([getRoadmap(), getDay(date), listDays(), getTest(profile.lastTestId)]);
+  const plan = dayPlan(profile, date, rm);
+  const roadmapOn = !!rm && unitsFor(rm.stage).length > 0;
+  const stage = rm ? stageInfo(rm.stage) : undefined;
+  const unit = rm ? currentUnit(rm) : null;
 
   const overall = Object.values(profile.skills).reduce((a, b) => a + b, 0) / 5;
   const level = scoreToLevel(overall);
@@ -33,7 +34,12 @@ export default async function TodayPage() {
         <div>
           <div className="eyebrow">{formatThaiDate(date)}</div>
           <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-            {plan ? (
+            {plan && roadmapOn && stage ? (
+              <>
+                ด่าน {stage.n} · {stage.th}
+                <span className="ml-2 text-base font-medium text-muted">({stage.levels})</span>
+              </>
+            ) : plan ? (
               <>
                 สัปดาห์ {plan.week} · วันที่ {plan.dayOfWeek}
                 <span className="ml-2 text-base font-medium text-muted">(รอบที่ {profile.cycle})</span>
@@ -106,20 +112,34 @@ export default async function TodayPage() {
         </div>
         <div className="card space-y-3">
           <h2 className="text-lg font-semibold">โฟกัสของคุณ</h2>
+          {roadmapOn && stage && (
+            <p className="text-sm">
+              ด่าน {stage.n}: <b>{stage.th}</b>.{" "}
+              {unit ? (
+                <>
+                  หน่วยตอนนี้ <b>{unit.title}</b>: {unit.canDo}
+                </>
+              ) : (
+                "ผ่านทุกหน่วยในด่านนี้แล้ว ถึงเวลาสอบด่าน"
+              )}
+            </p>
+          )}
           <p className="text-sm">
             ตอนนี้คุณอยู่ระดับ <b>{level}</b> ({LEVEL_INFO[level].th}): {LEVEL_INFO[level].can}
           </p>
-          <p className="text-sm">
-            ทักษะที่อ่อนที่สุดคือ <b>{SKILL_INFO[weak].th}</b>{" "}
-            {weak === "listening"
-              ? "ฝึก Listening Ladder ทุกวัน แล้วการฟังจะค่อย ๆ ขยับขึ้นทีละขั้น"
-              : "ระบบเพิ่มแบบฝึกพิเศษให้ในวันที่ 2 และ 4 ของทุกสัปดาห์"}
-          </p>
+          {!roadmapOn && (
+            <p className="text-sm">
+              ทักษะที่อ่อนที่สุดคือ <b>{SKILL_INFO[weak].th}</b>{" "}
+              {weak === "listening"
+                ? "ฝึก Listening Ladder ทุกวัน แล้วการฟังจะค่อย ๆ ขยับขึ้นทีละขั้น"
+                : "ระบบเพิ่มแบบฝึกพิเศษให้ในวันที่ 2 และ 4 ของทุกสัปดาห์"}
+            </p>
+          )}
           <p className="text-sm text-muted">
-            สอบวัดระดับครั้งถัดไป: {formatThaiDate(addDays(profile.planStart, 26))}
+            สอบวัดระดับครั้งถัดไป: {formatThaiDate(addDays(profile.planStart, roadmapOn ? REASSESS_DAYS : 26))}
           </p>
           <Link href="/plan" className="btn-ghost w-full">
-            ดูแผน 4 สัปดาห์
+            {roadmapOn ? "ดู Roadmap" : "ดูแผน 4 สัปดาห์"}
           </Link>
         </div>
       </section>
