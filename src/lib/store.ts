@@ -2,6 +2,7 @@ import "server-only";
 import { getStore } from "./db";
 import { addDays, today } from "./date";
 import { startStage } from "./ladder";
+import { newRoadmap } from "./roadmap";
 import type {
   CheckpointEntry,
   CustomWord,
@@ -10,6 +11,7 @@ import type {
   Mistake,
   PracticeLog,
   Profile,
+  RoadmapProgress,
   SrsCard,
   TestResult,
   WorkEntry,
@@ -145,4 +147,26 @@ export async function getLadder(): Promise<LadderProgress> {
 }
 export async function saveLadder(p: LadderProgress) {
   await (await getStore()).set("ladder:listening", { ...p, attempts: p.attempts.slice(-200) });
+}
+
+// ── Career roadmap ──
+/** Null until a placement test has created a profile. */
+export async function getRoadmap(): Promise<RoadmapProgress | null> {
+  const profile = await getProfile();
+  if (!profile) return null;
+  const saved = await (await getStore()).get<RoadmapProgress>("roadmap");
+  return saved ?? newRoadmap(profile.skills);
+}
+export async function saveRoadmap(rm: RoadmapProgress) {
+  await (await getStore()).set("roadmap", { ...rm, gates: rm.gates.slice(-50), reports: rm.reports.slice(-200) });
+}
+
+// ── AI call counter (per month) ──
+export async function bumpAiUsage(calls = 1) {
+  const store = await getStore();
+  const key = `ai:usage:${today().slice(0, 7)}`;
+  await store.set(key, ((await store.get<number>(key)) ?? 0) + calls);
+}
+export async function getAiUsage(month: string): Promise<number> {
+  return (await (await getStore()).get<number>(`ai:usage:${month}`)) ?? 0;
 }
