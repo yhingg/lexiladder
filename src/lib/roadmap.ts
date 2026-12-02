@@ -1,7 +1,7 @@
 // Pure roadmap rules. No server-only imports: client components use these too.
 import { findGateForm, findUnit, gateFormsFor, STAGES, UNITS, unitsFor, type GateForm, type Unit } from "@/content/roadmap";
 import type { Skill } from "./cefr";
-import { addDays } from "./date";
+import { addDays, diffDays } from "./date";
 import { compareDictation } from "./ladder";
 import { shuffle } from "./quiz";
 import type { GateAttempt, GateSection, RemedialPlan, RoadmapProgress, UnitProgress, UnitStep } from "./types";
@@ -80,6 +80,18 @@ export function recordStep(
 /** The first unit of the current stage that is not passed yet; null when none (or no content). */
 export function currentUnit(rm: RoadmapProgress): Unit | null {
   return unitsFor(rm.stage).find((u) => !isPassed(rm, u.id)) ?? null;
+}
+
+/**
+ * Projected date for finishing the current stage's units, from the learner's real pace
+ * (days between the first and latest passed unit). Null until two units are passed.
+ */
+export function estimateNextStage(rm: RoadmapProgress, today: string): string | null {
+  const units = unitsFor(rm.stage);
+  const dates = units.flatMap((u) => (rm.units[u.id]?.passedAt ? [rm.units[u.id].passedAt!] : [])).sort();
+  if (dates.length < 2) return null;
+  const perUnit = diffDays(dates[0], dates.at(-1)!) / (dates.length - 1);
+  return addDays(today, Math.ceil((units.length - dates.length) * perUnit));
 }
 
 export function passedUnits(rm: RoadmapProgress): Unit[] {

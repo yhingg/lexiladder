@@ -3,6 +3,7 @@ import { FIX_UNITS } from "./roadmap.fixtures";
 import {
   buildFrameDrill,
   currentUnit,
+  estimateNextStage,
   gradeFrameDrill,
   gradeUnitQuiz,
   newRoadmap,
@@ -168,5 +169,19 @@ describe("answer matching", () => {
   it("marks a poor dictation as wrong", () => {
     const r = gradeUnitQuiz(u1, { [`uq:${u1.id}#2`]: "say" });
     expect(r.wrong).toContain(`uq:${u1.id}#2`);
+  });
+});
+
+describe("estimateNextStage", () => {
+  const at = (rm: RoadmapProgress, id: string, date: string): RoadmapProgress => ({
+    ...rm,
+    units: { ...rm.units, [id]: { done: ["quiz"], best: {}, passedAt: date } },
+  });
+  it("needs two passed units to measure a pace", () => {
+    expect(estimateNextStage(at(newRoadmap(), "s1u01", "2026-12-01"), "2026-12-06")).toBeNull();
+  });
+  it("projects the remaining units at the measured pace", () => {
+    const rm = at(at(newRoadmap(), "s1u01", "2026-12-01"), "s1u02", "2026-12-05");
+    expect(estimateNextStage(rm, "2026-12-06")).toBe("2026-12-10");
   });
 });
