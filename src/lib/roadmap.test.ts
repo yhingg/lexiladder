@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { FIX_UNITS } from "./roadmap.fixtures";
 import {
+  canFinishListen,
+  earlierStageUnits,
   buildFrameDrill,
   currentUnit,
   estimateNextStage,
@@ -183,5 +185,22 @@ describe("estimateNextStage", () => {
   it("projects the remaining units at the measured pace", () => {
     const rm = at(at(newRoadmap(), "s1u01", "2026-12-01"), "s1u02", "2026-12-05");
     expect(estimateNextStage(rm, "2026-12-06")).toBe("2026-12-10");
+  });
+});
+
+describe("canFinishListen", () => {
+  it("needs every line heard the first time", () => expect(canFinishListen({ heard: 3, total: 4, stepDone: false, taskId: "unit" })).toBe(false));
+  it("lets a finished step be skipped on review", () => expect(canFinishListen({ heard: 0, total: 4, stepDone: true, taskId: "unit" })).toBe(true));
+  it("always needs every line heard for a remedial task", () => {
+    expect(canFinishListen({ heard: 0, total: 4, stepDone: true, taskId: "remedial" })).toBe(false);
+    expect(canFinishListen({ heard: 4, total: 4, stepDone: true, taskId: "remedial" })).toBe(true);
+  });
+});
+
+describe("earlierStageUnits", () => {
+  it("is empty in the start stage", () => expect(earlierStageUnits(newRoadmap())).toEqual([]));
+  it("lists the units of every earlier stage for review", () => {
+    expect(earlierStageUnits({ ...newRoadmap(), stage: 2 }).map((u) => u.id)).toEqual(["s1u01", "s1u02", "s1u03"]);
+    expect(earlierStageUnits({ ...newRoadmap(), stage: 7 }).map((u) => u.id)).toEqual(["s1u01", "s1u02", "s1u03", "s2u01"]);
   });
 });

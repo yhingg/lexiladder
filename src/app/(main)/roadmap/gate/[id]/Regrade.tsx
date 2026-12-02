@@ -11,9 +11,13 @@ export function Regrade({ attemptId }: { attemptId: string }) {
   const run = () =>
     start(async () => {
       setError("");
-      const r = await regradeGate(attemptId);
-      if (r.error) setError(r.error);
-      else router.refresh();
+      try {
+        const r = await regradeGate(attemptId);
+        if (r.error) setError(r.error);
+        else router.refresh();
+      } catch {
+        setError("ตรวจไม่สำเร็จ (การเชื่อมต่อหรือเซิร์ฟเวอร์ขัดข้อง) คำตอบยังบันทึกอยู่ ลองใหม่อีกครั้ง");
+      }
     });
   return (
     <div className="space-y-2">

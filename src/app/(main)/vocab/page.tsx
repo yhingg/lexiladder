@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getCustomWords, getDay, getProfile, getRoadmap, getSrs } from "@/lib/store";
 import { isDate, today } from "@/lib/date";
 import { cyclePosition, newWordsFor, skillLevels, unitNewWords } from "@/lib/plan";
-import { currentUnit } from "@/lib/roadmap";
 import { findUnitWord, unitsFor } from "@/content/roadmap";
 import { findWord } from "@/content/vocab";
 import { VocabTrainer, type Card } from "./VocabTrainer";
@@ -18,13 +17,11 @@ export default async function VocabPage({ searchParams }: { searchParams: Promis
     getRoadmap(),
   ]);
 
-  // While the roadmap stage has content, new words come from the current unit instead of the CEFR list.
+  // While the roadmap stage has content, new words come from the roadmap units instead of the CEFR list.
   const pos = profile ? cyclePosition(profile, date) : null;
   const newWords =
     rm && unitsFor(rm.stage).length
-      ? currentUnit(rm)
-        ? unitNewWords(rm, srs)
-        : []
+      ? unitNewWords(rm, srs)
       : profile && pos
         ? newWordsFor(skillLevels(profile).use, pos.week, pos.dayOfWeek).filter((w) => !srs[w.id])
         : [];

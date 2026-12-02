@@ -141,7 +141,14 @@ export function GateRunner({ form, attemptId, date, rate }: Props) {
     if (missing && !window.confirm(`ยังมี ${missing} ข้อ/ส่วนที่ยังไม่ได้ตอบ ส่งเลยไหม`)) return;
     start(async () => {
       window.speechSynthesis?.cancel();
-      const r = await submitGate({ attemptId, formId: form.id, date, answers, writing, speaking });
+      let r: { id?: string; error?: string };
+      try {
+        r = await submitGate({ attemptId, formId: form.id, date, answers, writing, speaking });
+      } catch {
+        // The answers stay in this browser; submitting again with the same attempt id is safe.
+        setError("ส่งไม่สำเร็จ (การเชื่อมต่อหรือเซิร์ฟเวอร์ขัดข้อง) คำตอบยังอยู่ครบ ลองกดส่งอีกครั้ง");
+        return;
+      }
       if (r.error || !r.id) {
         setError(r.error ?? "ส่งไม่สำเร็จ ลองใหม่อีกครั้ง");
         return;

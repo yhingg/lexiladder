@@ -98,7 +98,20 @@ export function passedUnits(rm: RoadmapProgress): Unit[] {
   return UNITS.filter((u) => isPassed(rm, u.id)).sort((a, b) => a.stage - b.stage || a.n - b.n);
 }
 
+/** Units of stages below the current one: always open for review (spec §5), e.g. after starting at stage 2. */
+export function earlierStageUnits(rm: RoadmapProgress): Unit[] {
+  return UNITS.filter((u) => u.stage < rm.stage).sort((a, b) => a.stage - b.stage || a.n - b.n);
+}
+
 // ───────────── Answer matching ─────────────
+
+/**
+ * The listen step finishes once every line was played. A finished step may be skipped on review,
+ * but a remedial task always needs the full listen, or it could be ticked without practice.
+ */
+export function canFinishListen(o: { heard: number; total: number; stepDone: boolean; taskId: string }): boolean {
+  return o.heard >= o.total || (o.stepDone && o.taskId !== "remedial");
+}
 
 export function shadowMatch(target: string, heard: string): boolean {
   return compareDictation(target, heard).score >= SHADOW_MATCH;
@@ -162,7 +175,8 @@ export function canTakeGate(rm: RoadmapProgress, date: string): { ok: true } | {
   const units = unitsFor(rm.stage);
   if (!units.length || !gateFormsFor(rm.stage).length) return { ok: false, reason: "no-content" };
   const last = rm.gates.filter((g) => g.stage === rm.stage).at(-1);
-  if (last?.status === "pending-ai") return { ok: false, reason: "pending" };
+  // A pending attempt on a form that was since removed can never be graded, so it must not block.
+  if (last?.status === "pending-ai" && findGateForm(last.formId)) return { ok: false, reason: "pending" };
   if (units.some((u) => !isPassed(rm, u.id))) return { ok: false, reason: "units" };
   if (rm.remedial && !remedialReady(rm, date)) return { ok: false, reason: "remedial" };
   return { ok: true };
@@ -295,8 +309,13 @@ export function applyGate(rm: RoadmapProgress, attempt: GateAttempt): RoadmapPro
   return next;
 }
 
+/** Remedial tasks whose unit still exists (content may be edited after the plan was built). */
+export function liveRemedialTasks(r: RemedialPlan): string[] {
+  return r.tasks.filter((t) => !!findUnit(t.split(":")[0]));
+}
+
 export function remedialReady(rm: RoadmapProgress, date: string): boolean {
   const r = rm.remedial;
   if (!r) return true;
-  return date >= r.until && r.tasks.every((t) => r.done.includes(t));
+  return date >= r.until && liveRemedialTasks(r).every((t) => r.done.includes(t));
 }

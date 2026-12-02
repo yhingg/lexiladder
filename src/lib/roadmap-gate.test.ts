@@ -7,6 +7,7 @@ import {
   canTakeGate,
   gateResult,
   gradeGateObjective,
+  liveRemedialTasks,
   newRoadmap,
   pickGateForm,
   recordStep,
@@ -62,6 +63,10 @@ describe("canTakeGate", () => {
     expect(canTakeGate(rm, D)).toEqual({ ok: false, reason: "remedial" });
   });
   it("opens when every unit is passed", () => expect(canTakeGate(allPassed(), D)).toEqual({ ok: true }));
+  it("ignores a pending attempt whose test form no longer exists", () => {
+    const rm = { ...allPassed(), gates: [attempt({ status: "pending-ai", formId: "s1f9" })] };
+    expect(canTakeGate(rm, D)).toEqual({ ok: true });
+  });
 });
 
 describe("pickGateForm", () => {
@@ -182,4 +187,9 @@ describe("remedialReady", () => {
   it("is false before the end date", () => expect(remedialReady(finished, "2026-12-15")).toBe(false));
   it("is false while tasks remain", () => expect(remedialReady(rm, "2026-12-16")).toBe(false));
   it("is true when the time is up and every task is done", () => expect(remedialReady(finished, "2026-12-16")).toBe(true));
+  it("ignores tasks for units that no longer exist", () => {
+    const stale = { ...finished, remedial: { ...finished.remedial!, tasks: [...finished.remedial!.tasks, "s1u99:quiz"] } };
+    expect(remedialReady(stale, "2026-12-16")).toBe(true);
+    expect(liveRemedialTasks(stale.remedial!)).toEqual(finished.remedial!.tasks);
+  });
 });

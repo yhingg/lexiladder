@@ -3,9 +3,12 @@ import { redirect } from "next/navigation";
 import { stageInfo } from "@/content/roadmap";
 import { formatThaiDate, isDate, today } from "@/lib/date";
 import { newSeed } from "@/lib/quiz";
-import { canTakeGate, currentUnit, pickGateForm, ROADMAP_DONE } from "@/lib/roadmap";
+import { canTakeGate, currentUnit, liveRemedialTasks, pickGateForm, ROADMAP_DONE } from "@/lib/roadmap";
 import { getRoadmap } from "@/lib/store";
 import { GateRunner } from "./GateRunner";
+
+// Server actions on this page wait for AI grading (two parallel calls, each capped at 120 s).
+export const maxDuration = 300;
 
 export default async function GatePage({ searchParams }: { searchParams: Promise<{ d?: string; a?: string }> }) {
   const sp = await searchParams;
@@ -57,11 +60,12 @@ export default async function GatePage({ searchParams }: { searchParams: Promise
     }
     if (can.reason === "remedial" && rm.remedial) {
       const r = rm.remedial;
+      const live = liveRemedialTasks(r);
       return (
         <Centered
           icon="🛠️"
           title="ทำบทซ่อมก่อนสอบใหม่"
-          text={`ทำบทซ่อมแล้ว ${r.done.length}/${r.tasks.length} งาน · สอบใหม่ได้ตั้งแต่ ${formatThaiDate(r.until)} เมื่อทำครบ`}
+          text={`ทำบทซ่อมแล้ว ${live.filter((t) => r.done.includes(t)).length}/${live.length} งาน · สอบใหม่ได้ตั้งแต่ ${formatThaiDate(r.until)} เมื่อทำครบ`}
         >
           <Link href="/" className="btn-primary">
             ไปทำบทซ่อมในหน้าวันนี้

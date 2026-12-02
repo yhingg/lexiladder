@@ -6,7 +6,7 @@ import { AI_ENABLED } from "@/lib/ai";
 import { SKILL_INFO } from "@/lib/cefr";
 import { formatThaiDate } from "@/lib/date";
 import { getItem } from "@/lib/items";
-import { GATE_FLOOR, GATE_PASS, ROADMAP_DONE } from "@/lib/roadmap";
+import { GATE_FLOOR, GATE_PASS, liveRemedialTasks, ROADMAP_DONE } from "@/lib/roadmap";
 import { getRoadmap } from "@/lib/store";
 import type { GateSection, UnitStep } from "@/lib/types";
 import { Regrade } from "./Regrade";
@@ -21,6 +21,9 @@ const STEP_TH: Record<UnitStep, string> = {
 };
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
+// Server actions on this page wait for AI grading (two parallel calls, each capped at 120 s).
+export const maxDuration = 300;
+
 export default async function GateResultPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const rm = await getRoadmap();
@@ -31,6 +34,8 @@ export default async function GateResultPage({ params }: { params: Promise<{ id:
   const nextStage = stageInfo(attempt.stage + 1);
   const isLatest = rm.gates.filter((g) => g.stage === attempt.stage).at(-1)?.id === attempt.id;
   const remedial = attempt.status === "failed" && isLatest && rm.remedial?.stage === attempt.stage ? rm.remedial : null;
+  const remTasks = remedial ? liveRemedialTasks(remedial) : [];
+  const remDone = remTasks.filter((t) => remedial!.done.includes(t)).length;
   const missed = attempt.missed.flatMap((key) => {
     const item = getItem(key);
     return item ? [{ key, q: item.q, correct: item.correct }] : [];
@@ -87,10 +92,10 @@ export default async function GateResultPage({ params }: { params: Promise<{ id:
               </div>
               <div>
                 <span className="font-semibold">หน่วยที่จะทบทวน:</span>{" "}
-                {remedial.units.map((u) => findUnit(u)?.title ?? u).join(" · ")}
+                {remedial.units.flatMap((u) => findUnit(u)?.title ?? []).join(" · ")}
               </div>
               <ul className="space-y-1">
-                {remedial.tasks.map((t) => {
+                {remTasks.map((t) => {
                   const [unitId, step] = t.split(":") as [string, UnitStep];
                   const done = remedial.done.includes(t);
                   return (
@@ -101,7 +106,7 @@ export default async function GateResultPage({ params }: { params: Promise<{ id:
                 })}
               </ul>
               <p>
-                สอบใหม่ได้ตั้งแต่ <b>{formatThaiDate(remedial.until)}</b> เมื่อทำบทซ่อมครบ ({remedial.done.length}/{remedial.tasks.length})
+                สอบใหม่ได้ตั้งแต่ <b>{formatThaiDate(remedial.until)}</b> เมื่อทำบทซ่อมครบ ({remDone}/{remTasks.length})
               </p>
               <Link href="/" className="btn-primary">
                 เริ่มบทซ่อมในหน้าวันนี้ →

@@ -4,7 +4,7 @@ import { LevelBadge } from "@/components/Level";
 import { STAGES, unitsFor } from "@/content/roadmap";
 import { levelProgress, SKILL_INFO, SKILLS } from "@/lib/cefr";
 import { formatThaiDate, today } from "@/lib/date";
-import { canTakeGate, currentUnit, estimateNextStage, passedUnits, ROADMAP_DONE, unitUnlocked } from "@/lib/roadmap";
+import { canTakeGate, currentUnit, earlierStageUnits, estimateNextStage, liveRemedialTasks, passedUnits, ROADMAP_DONE, unitUnlocked } from "@/lib/roadmap";
 import { getAiUsage, getProfile, getRoadmap } from "@/lib/store";
 
 export default async function RoadmapPage() {
@@ -21,7 +21,10 @@ export default async function RoadmapPage() {
   const estimate = estimateNextStage(rm, date);
   const gate = canTakeGate(rm, date);
   const lastGate = rm.gates.filter((g) => g.stage === rm.stage).at(-1);
+  const earlier = earlierStageUnits(rm);
   const remedial = rm.remedial;
+  const remTasks = remedial ? liveRemedialTasks(remedial) : [];
+  const remDone = remTasks.filter((t) => remedial!.done.includes(t)).length;
 
   return (
     <div className="space-y-6">
@@ -138,7 +141,7 @@ export default async function RoadmapPage() {
                 </>
               ) : gate.reason === "remedial" && remedial ? (
                 <p className="text-sm">
-                  ทำบทซ่อมให้ครบ ({remedial.done.length}/{remedial.tasks.length}) แล้วสอบใหม่ได้ตั้งแต่ {formatThaiDate(remedial.until)}
+                  ทำบทซ่อมให้ครบ ({remDone}/{remTasks.length}) แล้วสอบใหม่ได้ตั้งแต่ {formatThaiDate(remedial.until)}
                 </p>
               ) : (
                 <p className="text-sm text-muted">ข้อสอบของด่านนี้กำลังเตรียม</p>
@@ -149,11 +152,11 @@ export default async function RoadmapPage() {
                   <div className="h-2 overflow-hidden rounded-full bg-white">
                     <div
                       className="h-full bg-accent"
-                      style={{ width: `${remedial.tasks.length ? (remedial.done.length / remedial.tasks.length) * 100 : 100}%` }}
+                      style={{ width: `${remTasks.length ? (remDone / remTasks.length) * 100 : 100}%` }}
                     />
                   </div>
                   <div className="mt-1 text-xs text-muted">
-                    ทำแล้ว {remedial.done.length}/{remedial.tasks.length} งาน · งานถัดไปอยู่ในหน้าวันนี้
+                    ทำแล้ว {remDone}/{remTasks.length} งาน · งานถัดไปอยู่ในหน้าวันนี้
                   </div>
                 </div>
               )}
@@ -179,6 +182,30 @@ export default async function RoadmapPage() {
               )}
             </div>
           </div>
+        </section>
+      )}
+
+      {earlier.length > 0 && (
+        <section className="card space-y-3">
+          <h2 className="text-lg font-semibold">ด่านก่อนหน้า (ทวนได้ตลอด)</h2>
+          <p className="text-sm text-muted">หน่วยของด่านที่ผ่านมาแล้วเปิดให้ทวนได้ทุกหน่วย ไม่มีผลกับด่านปัจจุบัน</p>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {earlier.map((u) => (
+              <li key={u.id}>
+                <Link href={`/roadmap/unit/${u.id}?d=${date}`} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-paper">
+                  <span className={`grid size-8 shrink-0 place-items-center rounded-lg text-sm ${rm.units[u.id]?.passedAt ? "bg-good-soft text-good" : "bg-paper text-muted"}`}>
+                    {rm.units[u.id]?.passedAt ? "✓" : u.n}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium">
+                      ด่าน {u.stage} · {u.title}
+                    </span>
+                    <span className="block text-xs text-muted">{u.th}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

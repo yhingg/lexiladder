@@ -10,7 +10,7 @@ import { WorkEditor } from "@/components/WorkEditor";
 import { unitPromptId, type Unit } from "@/content/roadmap";
 import { compareDictation } from "@/lib/ladder";
 import { newSeed, shuffle } from "@/lib/quiz";
-import { shadowMatch, STEP_PASS, unitQuizKey, type FrameDrillItem } from "@/lib/roadmap";
+import { canFinishListen, shadowMatch, STEP_PASS, unitQuizKey, type FrameDrillItem } from "@/lib/roadmap";
 import type { UnitStep } from "@/lib/types";
 
 interface Props {
@@ -69,7 +69,7 @@ function ListenStep(p: Props) {
   const [pending, start] = useTransition();
 
   const heard = lines.filter((l) => played[l.key]).length;
-  const allHeard = heard === lines.length;
+  const canFinish = canFinishListen({ heard, total: lines.length, stepDone: p.stepDone, taskId: p.taskId });
 
   const play = (key: string, text: string, s = false) => {
     speak(text, s ? slow : p.rate);
@@ -157,8 +157,8 @@ function ListenStep(p: Props) {
         </div>
       ))}
       <ErrorNote error={error} />
-      <button type="button" onClick={done} disabled={pending || !(allHeard || p.stepDone)} className="btn-primary w-full py-3 text-base">
-        {allHeard || p.stepDone ? "ฟังครบแล้ว → ไปพูดตาม" : `ฟังให้ครบทุกประโยคก่อน (${heard}/${lines.length})`}
+      <button type="button" onClick={done} disabled={pending || !canFinish} className="btn-primary w-full py-3 text-base">
+        {canFinish ? "ฟังครบแล้ว → ไปพูดตาม" : `ฟังให้ครบทุกประโยคก่อน (${heard}/${lines.length})`}
       </button>
     </section>
   );

@@ -48,11 +48,11 @@ const s1f1: GateForm = {
   use: [
     { q: "My name ___ Somchai.", options: ["is", "am", "are", "be"], unit: "s1u01" },
     { q: "Sorry, ___ you speak more slowly?", options: ["could", "do", "are", "is"], unit: "s1u02" },
-    { q: "The delivery is ___ Friday.", options: ["on", "at", "in", "for"], unit: "s1u03" },
+    { q: "The delivery is ___ Friday.", options: ["on", "at", "in", "to"], unit: "s1u03" },
     { q: "He usually ___ work at eight.", options: ["starts", "start", "starting", "is start"], unit: "s1u04" },
     { q: "There ___ three meeting rooms on this floor.", options: ["are", "is", "be", "has"], unit: "s1u05" },
     { q: "She ___ a team of ten engineers.", options: ["has", "have", "is", "are"], unit: "s1u06" },
-    { q: "Sorry, I ___ meet on Monday. How about Tuesday?", options: ["can't", "don't", "isn't", "not"], unit: "s1u07" },
+    { q: "Sorry, I ___ meet on Monday. How about Tuesday?", options: ["can't", "doesn't", "isn't", "not"], unit: "s1u07" },
     { q: "Please ___ the visitor form.", options: ["sign", "signs", "signing", "to sign"], unit: "s1u08" },
     { q: "The truck ___ late yesterday.", options: ["was", "were", "is", "be"], unit: "s1u09" },
     { q: "Please find the report ___.", options: ["attached", "attach", "attaching", "to attach"], unit: "s1u10" },

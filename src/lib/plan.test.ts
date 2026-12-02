@@ -55,6 +55,17 @@ describe("roadmap day plan", () => {
     expect(t.href).toBe(`/roadmap/unit/s1u01?step=frames&d=${START}&t=remedial`);
   });
 
+  it("skips remedial tasks for units that no longer exist", () => {
+    const rm = applyGate(allPassed(), {
+      id: "a", stage: 1, formId: "s1f1", date: START, at: "", status: "failed",
+      sections: { listening: 0.8, reading: 0.8, use: 0.5, writing: 0.8, speaking: 0.8 },
+      overall: 0.74, missed: ["gt:s1f1:use#0"], writing: { text: "" }, speaking: { text: "" },
+    });
+    rm.remedial = { ...rm.remedial!, tasks: ["s1u99:listen", ...rm.remedial!.tasks] };
+    const t = dayPlan(profile(), START, rm)!.tasks[1];
+    expect(t.href).toBe(`/roadmap/unit/s1u01?step=frames&d=${START}&t=remedial`);
+  });
+
   it("offers the gate test once every unit is passed", () => {
     const t = dayPlan(profile(), START, allPassed())!.tasks[1];
     expect(t.id).toBe("gate");
@@ -92,6 +103,14 @@ describe("unitNewWords", () => {
     const words = unitNewWords(newRoadmap(), {});
     expect(words.map((w) => w.id)).toEqual(["u:s1u01#0"]);
     expect(unitNewWords(newRoadmap(), { "u:s1u01#0": { id: "u:s1u01#0", box: 0, due: START } })).toEqual([]);
+  });
+  it("keeps words of units passed before all their words reached SRS", () => {
+    const rm = newRoadmap();
+    rm.units.s1u01 = { done: ["listen", "shadow", "frames", "use", "quiz"], best: {}, passedAt: START };
+    expect(unitNewWords(rm, {}).map((w) => w.id)).toEqual(["u:s1u01#0", "u:s1u02#0"]);
+  });
+  it("still gives words while the gate or remedial is open", () => {
+    expect(unitNewWords(allPassed(), {}).map((w) => w.id)).toEqual(["u:s1u01#0", "u:s1u02#0", "u:s1u03#0"]);
   });
   it("caps the list", () => {
     const many = { ...FIX_UNITS[0], words: Array.from({ length: 20 }, (_, i) => ({ word: `w${i}`, pos: "n", th: "t", example: "e" })) };

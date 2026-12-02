@@ -5,7 +5,7 @@ import { speakingFor, writingFor, type Prompt } from "@/content/prompts";
 import { WORDS, type Word } from "@/content/vocab";
 import { LEVELS } from "./cefr";
 import { stageInfo, unitsFor } from "@/content/roadmap";
-import { canTakeGate, currentUnit, nextStep, passedUnits } from "./roadmap";
+import { canTakeGate, currentUnit, liveRemedialTasks, nextStep, passedUnits } from "./roadmap";
 import type { Profile, RoadmapProgress, SrsCard, UnitStep } from "./types";
 
 export type TaskKind =
@@ -237,7 +237,7 @@ export function roadmapDayPlan(profile: Profile, rm: RoadmapProgress, date: stri
   keep({ id: "listening", kind: "listening", level: lv.listening, minutes: 15, title: "Listening Ladder", th: "ฝึกฟังทีละขั้น ฟังซ้ำจนผ่านแล้วค่อยขึ้นขั้นถัดไป", href: `/listen${q}` });
 
   // Main task: remedial work, else the gate test, else the next step of the current unit.
-  const remedialTask = rm.remedial?.tasks.find((t) => !rm.remedial!.done.includes(t));
+  const remedialTask = rm.remedial && liveRemedialTasks(rm.remedial).find((t) => !rm.remedial!.done.includes(t));
   const unit = currentUnit(rm);
   if (remedialTask) {
     const [unitId, step] = remedialTask.split(":") as [string, UnitStep];
@@ -280,10 +280,11 @@ export function unitNewWords(
   srs: Record<string, SrsCard>,
   limit = NEW_WORDS_PER_DAY,
 ): { id: string; word: string; pos: string; th: string; example: string }[] {
-  const unit = currentUnit(rm);
-  if (!unit) return [];
-  return unit.words
-    .map((w, i) => ({ ...w, id: `u:${unit.id}#${i}` }))
+  // Passed units first, so words of a unit finished quickly still reach SRS, then the current unit.
+  const cur = currentUnit(rm);
+  const units = [...passedUnits(rm), ...(cur ? [cur] : [])];
+  return units
+    .flatMap((unit) => unit.words.map((w, i) => ({ ...w, id: `u:${unit.id}#${i}` })))
     .filter((w) => !srs[w.id])
     .slice(0, limit);
 }

@@ -46,6 +46,7 @@ import {
   gradeGateObjective,
   gradeUnitQuiz,
   recordStep,
+  STEP_PASS,
   stepUnlocked,
 } from "@/lib/roadmap";
 import { PLACEMENT_SPEAKING_PROMPT, PLACEMENT_WRITING_PROMPT } from "@/content/placement";
@@ -435,10 +436,13 @@ export async function submitUnitQuiz(opts: {
   await removeMistakes(keys.filter((k) => !wrong.includes(k)));
   await markDone(date, safeTask(opts.taskId), Math.round(pct * 100));
   revalidatePath("/", "layout");
-  return { pct, wrong, passed: !!rm.units[unit.id]?.passedAt };
+  return { pct, wrong, passed: pct >= STEP_PASS };
 }
 
 /** Grades writing and speaking with AI. Missing feedback (no key, error) leaves the section null. */
+/** Bounded so a slow AI answer leaves the attempt pending-ai instead of outliving the request. */
+const GATE_AI_REQUEST = { timeout: 120_000, maxRetries: 1 };
+
 async function gradeProductive(attempt: GateAttempt): Promise<GateAttempt> {
   const form = findGateForm(attempt.formId);
   const stage = stageInfo(attempt.stage);
@@ -457,7 +461,7 @@ async function gradeProductive(attempt: GateAttempt): Promise<GateAttempt> {
       if (!feedback && AI_ENABLED) {
         try {
           calls++;
-          feedback = await assess({ kind, prompt: form[kind].text, text, targetLevel: stage.endLevel });
+          feedback = await assess({ kind, prompt: form[kind].text, text, targetLevel: stage.endLevel }, GATE_AI_REQUEST);
         } catch (e) {
           console.error(`gate ${kind} assessment failed`, e);
         }
@@ -508,8 +512,9 @@ export async function submitGate(opts: {
     writing: { text: opts.writing.slice(0, 5000) },
     speaking: { text: opts.speaking.slice(0, 5000) },
   };
-  const attempt = await gradeProductive(draft);
-  await saveRoadmap(applyGate(rm, attempt));
+  // Save before grading: a slow or failed AI call must never lose the attempt, and a second
+  // submit while grading runs finds this id and returns without grading again.
+  await saveRoadmap(applyGate(rm, draft));
 
   await addMistakes(
     objective.missed.flatMap((key) => {
@@ -518,9 +523,14 @@ export async function submitGate(opts: {
       return item && item.options.length === 4 && given ? [{ source: `gate:${form.stage}`, key, q: item.q, correct: item.correct, given }] : [];
     }),
   );
-  await markDone(date, "gate", attempt.overall === null ? undefined : Math.round(attempt.overall * 100));
+  await markDone(date, "gate");
+
+  const graded = await gradeProductive(draft);
+  const fresh = await getRoadmap();
+  if (fresh) await saveRoadmap(applyGate(fresh, graded));
+  if (graded.overall !== null) await markDone(date, "gate", Math.round(graded.overall * 100));
   revalidatePath("/", "layout");
-  return { id: attempt.id };
+  return { id: draft.id };
 }
 
 export async function regradeGate(attemptId: string): Promise<{ error?: string }> {
