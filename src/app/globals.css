@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-ink: #1c1a33;
+  --color-muted: #6b6880;
+  --color-paper: #faf8f3;
+  --color-line: #e8e4da;
+  --color-brand: #4338ca;
+  --color-brand-soft: #eef0ff;
+  --color-accent: #d97706;
+  --color-accent-soft: #fff4e0;
+  --color-good: #15803d;
+  --color-good-soft: #e9f7ee;
+  --color-bad: #b91c1c;
+  --color-bad-soft: #fdecec;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+@utility card {
+    @apply rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(28,26,51,0.04)];
+  }
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+@utility btn-primary {
+    @apply btn bg-brand text-white hover:bg-indigo-800;
+  }
+
+@utility btn-ghost {
+    @apply btn border border-line bg-white text-ink hover:bg-paper;
+  }
+
+@utility btn-accent {
+    @apply btn bg-accent text-white hover:bg-amber-700;
+  }
+
+@utility input {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15;
+  }
+
+@utility label {
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase;
+  }
+
+@utility eyebrow {
+    @apply text-xs font-semibold tracking-[0.12em] text-muted uppercase;
+  }
