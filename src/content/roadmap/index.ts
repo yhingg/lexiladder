@@ -1,12 +1,13 @@
 import type { Prompt } from "@/content/prompts";
+import { STAGE1_GATES, STAGE1_UNITS } from "./stage1";
 import { STAGES } from "./stages";
 import type { GateForm, Unit, UnitWord } from "./types";
 
 export { STAGES };
 export type * from "./types";
 
-export const UNITS: Unit[] = [];
-export const GATE_FORMS: GateForm[] = [];
+export const UNITS: Unit[] = [...STAGE1_UNITS];
+export const GATE_FORMS: GateForm[] = [...STAGE1_GATES];
 
 export function stageInfo(stage: number) {
   return STAGES.find((s) => s.n === stage);

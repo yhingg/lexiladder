@@ -15,6 +15,8 @@ export default async function WorkPage({
   const [{ id }, { warn }] = await Promise.all([params, searchParams]);
   const w = await getWork(id);
   if (!w) notFound();
+  // A unit task ("u:<unitId>:task") continues with that unit's quiz.
+  const unitId = /^u:(s\du\d{2}):task$/.exec(w.promptId)?.[1];
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -58,9 +60,15 @@ export default async function WorkPage({
         </section>
       )}
 
-      <Link href="/" className="btn-primary">
-        กลับหน้าวันนี้ →
-      </Link>
+      {unitId ? (
+        <Link href={`/roadmap/unit/${unitId}?step=quiz&d=${w.date}`} className="btn-primary">
+          ไปแบบทดสอบท้ายหน่วย →
+        </Link>
+      ) : (
+        <Link href="/" className="btn-primary">
+          กลับหน้าวันนี้ →
+        </Link>
+      )}
     </div>
   );
 }

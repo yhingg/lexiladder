@@ -1,0 +1,166 @@
+import type { Unit } from "../types";
+
+export const unit: Unit = {
+  id: "s1u03",
+  stage: 1,
+  n: 3,
+  title: "Numbers, dates and times",
+  th: "ตัวเลข วันที่ และเวลา",
+  canDo: "ฉันบอกและฟังตัวเลข วันที่ และเวลานัดหมายได้",
+  frames: [
+    {
+      en: "The meeting is at ___.",
+      th: "ประชุมตอน ___",
+      examples: [
+        ["The meeting is at nine o'clock.", "ประชุมตอนเก้าโมง"],
+        ["The meeting is at ten thirty.", "ประชุมตอนสิบโมงครึ่ง"],
+        ["The meeting is at two fifteen.", "ประชุมตอนบ่ายสองโมงสิบห้า"],
+      ],
+    },
+    {
+      en: "The delivery is on ___.",
+      th: "ส่งของวัน ___",
+      examples: [
+        ["The delivery is on Monday.", "ส่งของวันจันทร์"],
+        ["The delivery is on March 15th.", "ส่งของวันที่ 15 มีนาคม"],
+        ["The delivery is on Friday morning.", "ส่งของเช้าวันศุกร์"],
+      ],
+    },
+    {
+      en: "The project starts in ___.",
+      th: "โครงการเริ่มใน ___",
+      examples: [
+        ["The project starts in June.", "โครงการเริ่มในเดือนมิถุนายน"],
+        ["The project starts in July.", "โครงการเริ่มในเดือนกรกฎาคม"],
+        ["The project starts in two weeks.", "โครงการเริ่มในอีกสองสัปดาห์"],
+      ],
+    },
+    {
+      en: "The server is in rack ___.",
+      th: "เซิร์ฟเวอร์อยู่ในแร็ก ___",
+      examples: [
+        ["The server is in rack 12.", "เซิร์ฟเวอร์อยู่ในแร็ก 12"],
+        ["The server is in rack 25.", "เซิร์ฟเวอร์อยู่ในแร็ก 25"],
+        ["The server is in rack 108.", "เซิร์ฟเวอร์อยู่ในแร็ก 108"],
+      ],
+    },
+    {
+      en: "Please go to room ___.",
+      th: "กรุณาไปที่ห้อง ___",
+      examples: [
+        ["Please go to room 201.", "กรุณาไปที่ห้อง 201"],
+        ["Please go to room 5.", "กรุณาไปที่ห้อง 5"],
+        ["Please go to room 310.", "กรุณาไปที่ห้อง 310"],
+      ],
+    },
+    {
+      en: "What time is the ___?",
+      th: "___ กี่โมง",
+      examples: [
+        ["What time is the meeting?", "ประชุมกี่โมง"],
+        ["What time is the delivery?", "ส่งของกี่โมง"],
+        ["What time is the site visit?", "เยี่ยมชมไซต์งานกี่โมง"],
+      ],
+    },
+    {
+      en: "We need ___ cables.",
+      th: "เราต้องการสาย ___ เส้น",
+      examples: [
+        ["We need 50 cables.", "เราต้องการสาย 50 เส้น"],
+        ["We need 120 cables.", "เราต้องการสาย 120 เส้น"],
+        ["We need 300 cables.", "เราต้องการสาย 300 เส้น"],
+      ],
+    },
+    {
+      en: "Today is ___.",
+      th: "วันนี้คือ ___",
+      examples: [
+        ["Today is Tuesday.", "วันนี้วันอังคาร"],
+        ["Today is May 3rd.", "วันนี้วันที่ 3 พฤษภาคม"],
+        ["Today is Wednesday, June 10th.", "วันนี้วันพุธที่ 10 มิถุนายน"],
+      ],
+    },
+    {
+      en: "Can we meet on ___?",
+      th: "เราเจอกันวัน ___ ได้ไหม",
+      examples: [
+        ["Can we meet on Thursday?", "เราเจอกันวันพฤหัสบดีได้ไหม"],
+        ["Can we meet on Monday at ten?", "เราเจอกันวันจันทร์สิบโมงได้ไหม"],
+        ["Can we meet on the 20th?", "เราเจอกันวันที่ 20 ได้ไหม"],
+      ],
+    },
+    {
+      en: "It costs ___ baht.",
+      th: "ราคา ___ บาท",
+      examples: [
+        ["It costs 500 baht.", "ราคา 500 บาท"],
+        ["It costs 750 baht.", "ราคา 750 บาท"],
+        ["It costs 1,000 baht.", "ราคา 1,000 บาท"],
+      ],
+    },
+  ],
+  words: [
+    { word: "number", pos: "n", th: "ตัวเลข, หมายเลข", example: "What's your phone number?" },
+    { word: "phone number", pos: "n", th: "เบอร์โทรศัพท์", example: "My phone number is 081 234 5678." },
+    { word: "hundred", pos: "num", th: "ร้อย", example: "We need two hundred cables." },
+    { word: "thousand", pos: "num", th: "พัน", example: "It costs one thousand baht." },
+    { word: "date", pos: "n", th: "วันที่", example: "What's the date today?" },
+    { word: "time", pos: "n", th: "เวลา", example: "What time is the meeting?" },
+    { word: "o'clock", pos: "adv", th: "นาฬิกา (บอกเวลาตรง)", example: "The meeting is at nine o'clock." },
+    { word: "morning", pos: "n", th: "ตอนเช้า", example: "The delivery is in the morning." },
+    { word: "afternoon", pos: "n", th: "ตอนบ่าย", example: "See you this afternoon." },
+    { word: "today", pos: "adv", th: "วันนี้", example: "Today is Tuesday." },
+    { word: "tomorrow", pos: "adv", th: "พรุ่งนี้", example: "The meeting is tomorrow." },
+    { word: "week", pos: "n", th: "สัปดาห์", example: "The project starts in two weeks." },
+    { word: "month", pos: "n", th: "เดือน", example: "We have a meeting every month." },
+    { word: "rack", pos: "n", th: "แร็ก (ตู้ใส่อุปกรณ์เซิร์ฟเวอร์)", example: "The server is in rack 12." },
+    { word: "room", pos: "n", th: "ห้อง", example: "Please go to room 201." },
+    { word: "floor", pos: "n", th: "ชั้น (ของอาคาร)", example: "The server room is on the second floor." },
+    { word: "gate", pos: "n", th: "ประตูทางเข้า (ของไซต์)", example: "Please use gate 2." },
+    { word: "delivery", pos: "n", th: "การส่งของ", example: "The delivery is on Monday." },
+    { word: "schedule", pos: "n", th: "ตารางเวลา, กำหนดการ", example: "Here is the schedule for this week." },
+    { word: "cable", pos: "n", th: "สายเคเบิล", example: "We need 50 cables." },
+  ],
+  grammar: {
+    title: "at / on / in for time",
+    th: "at ใช้กับเวลาบนนาฬิกา (at nine o'clock, at 2:30) · on ใช้กับวันและวันที่ (on Monday, on March 15th) · in ใช้กับเดือน ช่วงของวัน และระยะเวลาข้างหน้า (in June, in the morning, in two weeks) อ่านวันที่แบบอเมริกัน: March 15th = มีนาคม วันที่สิบห้า (fifteenth) อ่านเบอร์โทรทีละตัว เช่น 081 = zero eight one",
+    examples: ["The meeting is at ten thirty.", "The delivery is on Monday.", "The project starts in June.", "Call me in the afternoon."],
+  },
+  dialogues: [
+    {
+      title: "When is the delivery?",
+      th: "ส่งของเมื่อไร",
+      lines: [
+        { who: "A", en: "Hello, Somchai. When is the generator delivery?", th: "สวัสดีค่ะคุณสมชาย เครื่องปั่นไฟจะมาส่งเมื่อไรคะ" },
+        { who: "B", en: "It's on Monday, March 15th.", th: "วันจันทร์ที่ 15 มีนาคมครับ" },
+        { who: "A", en: "What time?", th: "กี่โมงคะ" },
+        { who: "B", en: "At nine o'clock in the morning.", th: "เก้าโมงเช้าครับ" },
+        { who: "A", en: "Sorry, is that nine or five?", th: "ขอโทษค่ะ เก้าโมงหรือห้าโมงคะ" },
+        { who: "B", en: "Nine. Nine a.m.", th: "เก้าโมงครับ เก้าโมงเช้า" },
+        { who: "A", en: "OK. Which gate is it?", th: "โอเคค่ะ ใช้ประตูไหนคะ" },
+        { who: "B", en: "Gate 2. My phone number is 081 234 5678.", th: "ประตู 2 ครับ เบอร์โทรของผมคือ 081 234 5678" },
+        { who: "A", en: "081 234 5678. Thank you. See you on Monday.", th: "081 234 5678 ขอบคุณค่ะ เจอกันวันจันทร์" },
+      ],
+    },
+  ],
+  quiz: [
+    { kind: "choice", audio: "The meeting is at ten thirty.", q: "ประชุมกี่โมง", options: ["10:30", "10:13", "2:30", "10:00"] },
+    { kind: "choice", audio: "The delivery is on March 15th.", q: "ส่งของวันที่เท่าไร", options: ["15 มีนาคม", "50 มีนาคม", "15 พฤษภาคม", "5 มีนาคม"] },
+    { kind: "choice", audio: "The server is in rack 108.", q: "เซิร์ฟเวอร์อยู่แร็กหมายเลขอะไร", options: ["108", "180", "18", "801"] },
+    { kind: "choice", audio: "My phone number is 089 456 7123.", q: "เบอร์โทรคืออะไร", options: ["089 456 7123", "089 465 7123", "098 456 7123", "089 456 7132"] },
+    { kind: "choice", audio: "It costs 1,500 baht.", q: "ราคาเท่าไร", options: ["1,500 บาท", "15,000 บาท", "500 บาท", "1,050 บาท"] },
+    { kind: "choice", audio: "We need 40 cables.", q: "ต้องการสายกี่เส้น", options: ["40", "14", "400", "44"] },
+    { kind: "choice", q: "The meeting is ___ Monday.", options: ["on", "at", "in", "to"] },
+    { kind: "choice", q: "The site visit is ___ 3 p.m.", options: ["at", "on", "in", "of"] },
+    { kind: "choice", q: "The project starts ___ June.", options: ["in", "on", "at", "of"] },
+    { kind: "choice", q: "It's 9:45. How do you say it?", options: ["It's nine forty-five.", "It's nine fourteen.", "It's ten forty-five.", "It's nine fifty-four."] },
+    { kind: "dictation", audio: "The meeting is at nine o'clock." },
+    { kind: "dictation", audio: "Please go to room 201." },
+  ],
+  task: {
+    kind: "writing",
+    text: "Write a short message to a vendor to confirm a delivery. Give the day, the date, the time and the gate.",
+    th: "เขียนข้อความสั้นถึง vendor เพื่อยืนยันการส่งของ บอกวัน วันที่ เวลา และประตูที่ต้องใช้",
+    checklist: ["บอกวัน (on Monday)", "บอกวันที่ (March 15th)", "บอกเวลา (at nine o'clock)", "บอกประตูหรือจุดส่งของ (Gate 2)"],
+  },
+};

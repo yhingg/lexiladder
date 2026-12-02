@@ -30,6 +30,8 @@ export function WorkEditor(props: {
   taskId: string;
   aiEnabled: boolean;
   wordsHint?: string;
+  /** Replaces the generic self-check list, e.g. with a unit task's checklist. */
+  checklist?: string[];
 }) {
   const router = useRouter();
   const [text, setText] = useState("");
@@ -37,7 +39,7 @@ export function WorkEditor(props: {
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const words = text.trim().split(/\s+/).filter(Boolean).length;
-  const list = SELF_CHECK[props.kind];
+  const list = props.checklist ?? SELF_CHECK[props.kind];
 
   const submit = () =>
     start(async () => {
