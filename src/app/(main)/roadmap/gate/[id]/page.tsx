@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FeedbackView } from "@/components/FeedbackView";
+import { RetryPanel } from "@/components/RetryPanel";
 import { findUnit, stageInfo } from "@/content/roadmap";
 import { AI_ENABLED } from "@/lib/ai";
 import { SKILL_INFO } from "@/lib/cefr";
 import { formatThaiDate } from "@/lib/date";
 import { getItem } from "@/lib/items";
+import { resolveRetrySource } from "@/lib/retry";
 import { GATE_FLOOR, GATE_PASS, liveRemedialTasks, ROADMAP_DONE } from "@/lib/roadmap";
 import { getRoadmap } from "@/lib/store";
 import type { GateSection, UnitStep } from "@/lib/types";
@@ -36,6 +38,8 @@ export default async function GateResultPage({ params }: { params: Promise<{ id:
   const remedial = attempt.status === "failed" && isLatest && rm.remedial?.stage === attempt.stage ? rm.remedial : null;
   const remTasks = remedial ? liveRemedialTasks(remedial) : [];
   const remDone = remTasks.filter((t) => remedial!.done.includes(t)).length;
+  // Speaking again with the advice is practice only; it needs the form's question to still exist.
+  const canRetry = !!attempt.speaking.text.trim() && !!(await resolveRetrySource(`gate:${attempt.id}`));
   const missed = attempt.missed.flatMap((key) => {
     const item = getItem(key);
     return item ? [{ key, q: item.q, correct: item.correct }] : [];
@@ -179,6 +183,7 @@ export default async function GateResultPage({ params }: { params: Promise<{ id:
             ) : (
               attempt.status !== "pending-ai" && <p className="text-sm text-muted">ไม่มีคำแนะนำจาก AI สำหรับส่วนนี้</p>
             )}
+            {s === "speaking" && canRetry && <RetryPanel src={`gate:${attempt.id}`} />}
           </section>
         );
       })}

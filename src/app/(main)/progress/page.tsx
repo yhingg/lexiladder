@@ -1,22 +1,27 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LevelBadge } from "@/components/Level";
-import { getProfile, getSrs, listCheckpoints, listDays, listPractice, listTests, listWork } from "@/lib/store";
+import { getProfile, getRoadmap, getSrs, listCheckpoints, listDays, listPractice, listTests, listWork } from "@/lib/store";
 import { LEVELS, scoreToLevel, SKILL_INFO, SKILLS } from "@/lib/cefr";
 import { shortDate } from "@/lib/date";
-import type { TestResult } from "@/lib/types";
+import type { GateAttempt, TestResult, WorkEntry } from "@/lib/types";
 
 export default async function ProgressPage() {
   const profile = await getProfile();
   if (!profile) redirect("/");
-  const [tests, checkpoints, work, days, practice, srs] = await Promise.all([
+  const [tests, checkpoints, allWork, days, practice, srs, roadmap] = await Promise.all([
     listTests(),
     listCheckpoints(),
     listWork(),
     listDays(),
     listPractice(),
     getSrs(),
+    getRoadmap(),
   ]);
+  // Retries are practice: they sit under the work they retry, never as entries of their own.
+  const work = allWork.filter((w) => !w.retryOf);
+  const retriesOf = (id: string) => allWork.filter((w) => w.retryOf === `work:${id}`).reverse();
+  const gates = [...(roadmap?.gates ?? [])].reverse();
 
   const activeDays = days.filter((d) => Object.keys(d.done).length > 0).length;
   const tasksDone = days.reduce((a, d) => a + Object.keys(d.done).length, 0);
@@ -115,6 +120,11 @@ export default async function ProgressPage() {
         </section>
 
         <section className="card">
+          <h2 className="mb-3 text-lg font-semibold">ผลสอบด่าน</h2>
+          <GateRows gates={gates} />
+        </section>
+
+        <section className="card">
           <h2 className="mb-3 text-lg font-semibold">งานเขียนและการพูด</h2>
           {work.length === 0 ? (
             <p className="text-sm text-muted">ยังไม่มีงาน</p>
@@ -135,6 +145,7 @@ export default async function ProgressPage() {
                       <span className="text-xs text-muted">self {w.selfRating ?? 0}/5</span>
                     )}
                   </Link>
+                  <RetryRows retries={retriesOf(w.id)} />
                 </li>
               ))}
             </ul>
@@ -197,5 +208,47 @@ function ScoreChart({ tests }: { tests: TestResult[] }) {
         </text>
       )}
     </svg>
+  );
+}
+
+const GATE_STATUS: Record<GateAttempt["status"], { th: string; cls: string }> = {
+  passed: { th: "ผ่าน", cls: "text-good" },
+  failed: { th: "ยังไม่ผ่าน", cls: "text-bad" },
+  "pending-ai": { th: "รอ AI ตรวจ", cls: "text-muted" },
+};
+
+function GateRows({ gates }: { gates: GateAttempt[] }) {
+  if (gates.length === 0) return <p className="text-sm text-muted">ยังไม่มีผลสอบด่าน</p>;
+  return (
+    <ul className="divide-y divide-line">
+      {gates.map((g) => (
+        <li key={g.id}>
+          <Link href={`/roadmap/gate/${g.id}`} className="flex items-center gap-3 py-2 text-sm hover:text-brand">
+            <span>🏁</span>
+            <span className="w-16 text-muted">{shortDate(g.date)}</span>
+            <span className="flex-1">ด่าน {g.stage}</span>
+            <span className={`text-xs font-semibold ${GATE_STATUS[g.status].cls}`}>{GATE_STATUS[g.status].th}</span>
+            <span className="w-10 text-right text-xs tabular-nums">{g.overall === null ? "–" : `${Math.round(g.overall * 100)}%`}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function RetryRows({ retries }: { retries: WorkEntry[] }) {
+  if (retries.length === 0) return null;
+  return (
+    <ul className="mb-2 ml-8 space-y-1 border-l border-line pl-3">
+      {retries.map((r) => (
+        <li key={r.id}>
+          <Link href={`/work/${r.id}`} className="flex items-center gap-3 text-xs text-muted hover:text-brand">
+            <span>🔁 ฝึกซ้ำ</span>
+            <span>{shortDate(r.date)}</span>
+            {r.feedback && <span className="tabular-nums">คะแนน {r.feedback.score.toFixed(1)}</span>}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

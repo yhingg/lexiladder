@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTest } from "@/lib/store";
 import { FeedbackView } from "@/components/FeedbackView";
+import { RetryPanel } from "@/components/RetryPanel";
 import { LevelBadge, SkillLadder } from "@/components/Level";
 import { LEVEL_INFO, LEVELS, nextLevel, SKILL_INFO, SKILLS, type Skill } from "@/lib/cefr";
 import { formatThaiDate } from "@/lib/date";
@@ -102,10 +103,11 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
           <FeedbackView fb={t.writing.feedback} />
         </section>
       )}
-      {t.speaking?.feedback && (
-        <section className="card">
-          <h2 className="mb-4 text-lg font-semibold">🗣️ Speaking feedback</h2>
-          <FeedbackView fb={t.speaking.feedback} />
+      {t.speaking && (
+        <section className="card space-y-4">
+          <h2 className="text-lg font-semibold">🗣️ Speaking feedback</h2>
+          {t.speaking.feedback && <FeedbackView fb={t.speaking.feedback} />}
+          {t.speaking.transcript.trim() && <RetryPanel src={`test:${t.id}`} />}
         </section>
       )}
 
