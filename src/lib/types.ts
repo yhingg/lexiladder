@@ -81,6 +81,8 @@ export interface WorkEntry {
   level: Level;
   feedback?: Feedback;
   selfRating?: number;
+  /** Set on a practice retry: the source it retries (`work:<id>`, `test:<id>`, `gate:<id>`). Retries never count. */
+  retryOf?: string;
 }
 
 export interface CheckpointEntry {

@@ -121,6 +121,10 @@ export async function listWork(): Promise<WorkEntry[]> {
   const rows = await (await getStore()).list<WorkEntry>("work:");
   return rows.map((r) => r.value).sort((a, b) => b.at.localeCompare(a.at));
 }
+/** Practice retries of one source (`work:<id>`, `test:<id>`, `gate:<id>`), oldest first. */
+export async function listRetries(src: string): Promise<WorkEntry[]> {
+  return (await listWork()).filter((w) => w.retryOf === src).reverse();
+}
 
 // ── Checkpoints & practice logs ──
 export async function saveCheckpoint(c: CheckpointEntry) {
