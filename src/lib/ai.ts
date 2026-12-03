@@ -82,16 +82,26 @@ ${opts.text}
 }
 
 function retryBlock(previous: { text: string; feedback?: Feedback }): string {
-  const advice = previous.feedback?.improvements?.length
+  const fb = previous.feedback;
+  // Everything the retry page showed the learner as advice: improvements, corrections and the model answer.
+  const lines = fb
+    ? [
+        ...(fb.improvements ?? []),
+        ...(fb.corrections ?? []).map((c) => `${c.original} → ${c.corrected}`),
+        ...(fb.improved_version ? [`Improved version shown to the learner: ${fb.improved_version}`] : []),
+      ]
+    : [];
+  const advice = lines.length
     ? `
 Advice given after that answer:
 <previous_advice>
-${previous.feedback.improvements.join("\n")}
+${lines.join("\n")}
 </previous_advice>`
     : "";
   return `This is a retry after feedback. The learner's previous answer to the same task:
 <previous_answer>
 ${previous.text}
 </previous_answer>${advice}
+The learner was invited to use this advice, so do not lower the score for reusing phrases from the corrections or the improved version; judge how well they use them.
 Score only the new answer below. In summary_th, say which pieces of the previous advice the learner applied.`;
 }
