@@ -43,6 +43,8 @@ export async function assess(opts: {
   prompt: string;
   text: string;
   targetLevel?: string;
+  /** Set on a practice retry: the first answer and the advice it got. */
+  previous?: { text: string; feedback?: Feedback };
 }, request?: { timeout?: number; maxRetries?: number }): Promise<Feedback> {
   const what =
     opts.kind === "writing"
@@ -64,6 +66,7 @@ export async function assess(opts: {
 Task given to the learner:
 <task>${opts.prompt}</task>
 ${opts.targetLevel ? `The learner is currently practising at CEFR ${opts.targetLevel}.` : ""}
+${opts.previous ? retryBlock(opts.previous) : ""}
 
 Learner's ${opts.kind === "writing" ? "text" : "transcript"}:
 <answer>
@@ -76,4 +79,19 @@ ${opts.text}
   if (response.stop_reason === "refusal") throw new Error("The AI declined to assess this text.");
   if (!response.parsed_output) throw new Error("The AI response could not be read. Please try again.");
   return response.parsed_output;
+}
+
+function retryBlock(previous: { text: string; feedback?: Feedback }): string {
+  const advice = previous.feedback?.improvements?.length
+    ? `
+Advice given after that answer:
+<previous_advice>
+${previous.feedback.improvements.join("\n")}
+</previous_advice>`
+    : "";
+  return `This is a retry after feedback. The learner's previous answer to the same task:
+<previous_answer>
+${previous.text}
+</previous_answer>${advice}
+Score only the new answer below. In summary_th, say which pieces of the previous advice the learner applied.`;
 }

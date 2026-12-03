@@ -50,6 +50,7 @@ import {
   stepUnlocked,
 } from "@/lib/roadmap";
 import { PLACEMENT_SPEAKING_PROMPT, PLACEMENT_WRITING_PROMPT } from "@/content/placement";
+import { isRetrySrc, resolveRetrySource } from "@/lib/retry";
 import type { Feedback, GateAttempt, RoadmapProgress, SkillResult, TestResult, UnitStep } from "@/lib/types";
 
 const LOCKED = "ยังไม่ปลดล็อก";
@@ -305,6 +306,54 @@ export async function submitWork(opts: {
   });
   await markDone(date, opts.taskId || opts.kind, feedback ? Math.round(feedback.score * 10) / 10 : undefined);
   if (unitId && rm) await saveRoadmap(recordStep(rm, unitId, "use", date));
+  revalidatePath("/", "layout");
+  return { id, error };
+}
+
+// ───────────────────────── Speaking retry (practice, never counted) ─────────────────────────
+
+/**
+ * Says a speaking answer again with the first attempt's advice in hand. The AI grades it, but the
+ * first attempt is the one that counts: no day task, unit step, gate, skill or roadmap change.
+ */
+export async function submitRetry(opts: { src: string; text: string; date: string }): Promise<{ id?: string; error?: string }> {
+  const source = isRetrySrc(opts.src) ? await resolveRetrySource(opts.src) : null;
+  if (!source) return { error: "ไม่พบงานต้นฉบับ" };
+  const text = opts.text.trim();
+  if (wordCount(text) < 5) return { error: "Please write (or say) a bit more first." };
+
+  let feedback: Feedback | undefined;
+  let error: string | undefined;
+  if (AI_ENABLED) {
+    try {
+      await bumpAiUsage();
+      feedback = await assess({
+        kind: "speaking",
+        prompt: source.promptText,
+        text,
+        targetLevel: source.level,
+        previous: { text: source.firstText, feedback: source.firstFeedback },
+      });
+    } catch (e) {
+      console.error("retry assessment failed", e);
+      error = "AI feedback is unavailable right now — your work was saved.";
+    }
+  }
+
+  const date = safeDate(opts.date);
+  const id = `${date}-retry-${Date.now().toString(36)}`;
+  await saveWork({
+    id,
+    kind: "speaking",
+    date,
+    at: new Date().toISOString(),
+    promptId: source.src,
+    promptText: source.promptText,
+    text,
+    level: source.level,
+    feedback,
+    retryOf: source.src,
+  });
   revalidatePath("/", "layout");
   return { id, error };
 }
